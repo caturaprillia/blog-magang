@@ -10,12 +10,12 @@ interface Props {
 }
 
 const { entry, prevEntry = null, nextEntry = null } = Astro.props;
-const { title, description, day, date, category, thumbnail, thumbnailAlt, tags, tools } = entry.data;
-const dayCode = `DAY ${String(day).padStart(2, '0')}`;
+const { title, description, week, dateRange, category, status, thumbnail, thumbnailAlt, tags, tools } = entry.data;
+const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
 ---
 
 <BaseLayout
-  title={`${dayCode}: ${title}`}
+  title={`${weekCode}: ${title}`}
   description={description}
   ogImage={thumbnail}
   type="article"
@@ -25,15 +25,16 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
       <div class="container article-header__inner">
         <a href="/journal" class="back-link">
           <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back to Journal</span>
+          <span>Back to Weekly Journal</span>
         </a>
 
         <div class="article-meta-row">
-          <span class="article-day mono-label">{dayCode} / 16</span>
+          <span class="article-day mono-label">{weekCode} / 19</span>
           <span class="tag">{category}</span>
+          {status === 'upcoming' && <span class="tag tag--outline">Segera Diperbarui</span>}
           <span class="article-date">
             <Calendar size={14} aria-hidden="true" />
-            <time datetime={date}>{date}</time>
+            <span>{dateRange}</span>
           </span>
         </div>
 
@@ -57,7 +58,7 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
     <div class="container article-body-wrap">
       <figure class="article-cover">
         <img src={thumbnail} alt={thumbnailAlt} width="960" height="540" loading="eager" />
-        <figcaption>{dayCode} — {thumbnailAlt}</figcaption>
+        <figcaption>{weekCode} — {dateRange}</figcaption>
       </figure>
 
       <div class="prose article-content">
@@ -75,12 +76,12 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
         </div>
       )}
 
-      <nav class="article-pager" aria-label="Navigasi artikel harian">
+      <nav class="article-pager" aria-label="Navigasi artikel mingguan">
         {prevEntry ? (
           <a href={`/journal/${prevEntry.id}`} class="pager-card pager-card--prev">
             <span class="pager-card__dir mono-label">
               <ArrowLeft size={14} aria-hidden="true" />
-              Previous Day — Day {String(prevEntry.data.day).padStart(2, '0')}
+              Previous Week — Week {String(prevEntry.data.week).padStart(2, '0')}
             </span>
             <span class="pager-card__title">{prevEntry.data.title}</span>
           </a>
@@ -91,7 +92,7 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
         {nextEntry ? (
           <a href={`/journal/${nextEntry.id}`} class="pager-card pager-card--next">
             <span class="pager-card__dir mono-label">
-              Next Day — Day {String(nextEntry.data.day).padStart(2, '0')}
+              Next Week — Week {String(nextEntry.data.week).padStart(2, '0')}
               <ArrowRight size={14} aria-hidden="true" />
             </span>
             <span class="pager-card__title">{nextEntry.data.title}</span>
@@ -102,7 +103,7 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
               Lanjut ke Refleksi
               <ArrowRight size={14} aria-hidden="true" />
             </span>
-            <span class="pager-card__title">Baca Reflection Internship 16 Hari</span>
+            <span class="pager-card__title">Baca Reflection Magang 19 Minggu</span>
           </a>
         )}
       </nav>
@@ -110,7 +111,7 @@ const dayCode = `DAY ${String(day).padStart(2, '0')}`;
       <div class="article-bottom-action">
         <a href="/journal" class="btn btn--outline">
           <ArrowLeft size={16} aria-hidden="true" />
-          <span>Kembali ke Daftar Daily Journal</span>
+          <span>Kembali ke Daftar Weekly Journal</span>
         </a>
       </div>
     </div>

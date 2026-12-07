@@ -8,11 +8,11 @@ interface Props {
 }
 
 const { entry, variant = 'default' } = Astro.props;
-const { title, description, day, date, category, thumbnail, thumbnailAlt } = entry.data;
-const dayLabel = `DAY ${String(day).padStart(2, '0')}`;
+const { title, description, week, dateRange, category, status, thumbnail, thumbnailAlt } = entry.data;
+const weekLabel = `WEEK ${String(week).padStart(2, '0')}`;
 ---
 
-<article class:list={['journal-card', { 'journal-card--featured': variant === 'featured' }]} data-category={category}>
+<article class:list={['journal-card', { 'journal-card--featured': variant === 'featured', 'journal-card--upcoming': status === 'upcoming' }]} data-category={category}>
   <a href={`/journal/${entry.id}`} class="journal-card__media">
     <img
       src={thumbnail}
@@ -21,23 +21,24 @@ const dayLabel = `DAY ${String(day).padStart(2, '0')}`;
       height="360"
       loading="lazy"
     />
-    <span class="journal-card__day mono-label">{dayLabel}</span>
+    <span class="journal-card__day mono-label">{weekLabel}</span>
   </a>
 
   <div class="journal-card__body">
     <div class="journal-card__meta">
       <span class="tag">{category}</span>
-      <time class="journal-card__date mono-label" datetime={date}>{date}</time>
     </div>
 
     <h3 class="journal-card__title">
       <a href={`/journal/${entry.id}`}>{title}</a>
     </h3>
 
+    <span class="journal-card__date mono-label">{dateRange}</span>
+
     <p class="journal-card__desc">{description}</p>
 
     <a href={`/journal/${entry.id}`} class="journal-card__cta">
-      <span>Read More</span>
+      <span>{status === 'upcoming' ? 'Lihat Slot' : 'Read More'}</span>
       <ArrowUpRight size={15} aria-hidden="true" />
     </a>
   </div>
@@ -55,6 +56,10 @@ const dayLabel = `DAY ${String(day).padStart(2, '0')}`;
       border-color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-base) var(--ease-out),
       transform var(--duration-base) var(--ease-out);
+  }
+
+  .journal-card[hidden] {
+    display: none;
   }
 
   .journal-card:hover {
@@ -105,19 +110,20 @@ const dayLabel = `DAY ${String(day).padStart(2, '0')}`;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2);
     margin-bottom: var(--space-3);
   }
 
   .journal-card__date {
+    display: block;
     color: var(--color-muted);
+    margin-bottom: var(--space-3);
   }
 
   .journal-card__title {
     font-size: var(--text-lg);
     line-height: 1.32;
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
   }
 
   .journal-card__title a {

@@ -1,32 +1,31 @@
 ---
 interface Props {
-  completedDays?: number;
-  totalDays?: number;
+  publishedWeeks?: number;
+  totalWeeks?: number;
 }
 
-const { completedDays = 16, totalDays = 16 } = Astro.props;
-const percentage = Math.round((completedDays / totalDays) * 100);
+const { publishedWeeks = 6, totalWeeks = 19 } = Astro.props;
 
 const overviewItems = [
   {
     label: 'Organisasi',
     value: 'Kumtura Digital Solutions',
-    note: 'Divisi Pengembangan Web & Kualitas Sistem',
+    note: 'Pengembangan Web, Digital Marketing & QA',
   },
   {
     label: 'Durasi Internship',
-    value: `${totalDays} Hari`,
-    note: 'Dokumentasi berurutan Day 01 hingga Day 16',
+    value: `${totalWeeks} Minggu`,
+    note: '24 Agustus – 31 Desember 2026',
   },
   {
     label: 'Area Pembelajaran',
-    value: 'Full-Stack, SEO & QA',
-    note: 'Frontend, Backend, API, Optimasi, dan Testing',
+    value: 'Web, SEO & Fullstack',
+    note: 'WordPress, Google Ads, Testing, Astro & Laravel 12',
   },
   {
     label: 'Progress Dokumentasi',
-    value: `${completedDays} / ${totalDays} Selesai`,
-    note: `${percentage}% catatan harian terbit`,
+    value: `${publishedWeeks} / ${totalWeeks} Minggu`,
+    note: `Minggu 1–${publishedWeeks} sudah terbit`,
   },
 ];
 ---

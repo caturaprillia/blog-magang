@@ -28,7 +28,7 @@
 - **Elevation:** Flat by default with `1px solid var(--color-border)`. Subtle shadow (`0 8px 24px rgba(20, 39, 70, 0.08)`) reserved strictly for interactive card hover and sticky header separation. No glows, no glassmorphism stacks, no background grids.
 
 ## Rhythm & Composition
-- **Hero:** Editorial asymmetric split — headline and intro on the left, structured 16-day field-note ledger card on the right.
+- **Hero:** Full-bleed photographic hero rotating images from `public/images/hero/` with a Deep Navy directional scrim (`#0E1C34` / `#142746`) for WCAG AA+ readability, paired with minimal slideshow controls.
 - **Internship Overview:** Horizontal ledger strip (Organization, Duration, Focus Areas, Completion) instead of identical icon boxes.
 - **Featured Journal:** Asymmetric lead feature card + two compact side entries so hierarchy is visible.
 - **Learning Overview:** Editorial two-column index list with hairline dividers rather than copy-paste feature cards.

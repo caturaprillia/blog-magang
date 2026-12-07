@@ -13,12 +13,12 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/images/journal/day-01.svg',
+  ogImage = '/images/journal/week-01.svg',
   type = 'website',
 } = Astro.props;
 
 const siteName = 'INTERN.LOG';
-const fullTitle = title === siteName ? `${siteName} — 16 Days of Learning & Growing` : `${title} | ${siteName}`;
+const fullTitle = title === siteName ? `${siteName} — 19 Weeks of Learning & Growing` : `${title} | ${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://intern-log.vercel.app').toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://intern-log.vercel.app').toString();
 ---

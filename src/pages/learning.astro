@@ -1,94 +1,153 @@
 ---
-import { ArrowUpRight } from 'lucide-astro';
+import {
+  Briefcase,
+  Check,
+  Code2,
+  CreditCard,
+  Layers,
+  LayoutTemplate,
+  PenTool,
+  Search,
+  ShieldCheck,
+} from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const learningCategories = [
   {
-    name: 'Web Development',
-    description:
-      'Memahami arsitektur website modern dari struktur dokumen HTML5 semantik, penataan komponen reusable, hingga pendekatan Static Site Generation (SSG) untuk situs dokumentasi dan profil perusahaan.',
-    tools: ['Astro', 'HTML5', 'CSS3', 'VS Code', 'Git'],
-    relatedDays: [
-      { slug: 'day-03', label: 'Day 03 — Exploring Web Development' },
-      { slug: 'day-04', label: 'Day 04 — Introduction to Website Development' },
-      { slug: 'day-14', label: 'Day 14 — Working on Development Projects' },
+    icon: 'briefcase',
+    track: 'Soft Skill',
+    name: 'Lingkungan Kerja & SOP',
+    summary: 'Memahami alur kerja, tata tertib, dan standar tim di Kumtura Digital Solutions.',
+    highlights: [
+      'Memahami alur kerja perusahaan dan SOP magang',
+      'Pembagian proyek kelompok serta tanggung jawab tim',
+      'Menyusun gambaran awal kebutuhan dan tools proyek',
+    ],
+    tools: ['SOP Kumtura', 'Project Brief', 'Diskusi Tim'],
+    relatedWeeks: [
+      { slug: 'week-01', code: 'W1', title: 'Minggu 1 — Mengenal Lingkungan Kerja di Kumtura' },
     ],
   },
   {
-    name: 'Backend Development',
-    description:
-      'Mempelajari pola routing server, struktur controller dan service, validasi data masuk, serta penanganan response status HTTP agar layanan stabil saat digunakan frontend.',
-    tools: ['Node.js', 'Express', 'REST Architecture', 'JSON'],
-    relatedDays: [
-      { slug: 'day-05', label: 'Day 05 — Learning Backend Development' },
+    icon: 'search',
+    track: 'Research & Marketing',
+    name: 'SEO, Google Ads & Riset Produk',
+    summary: 'Mempelajari visibilitas website di mesin pencari serta riset pasar sebelum pengembangan.',
+    highlights: [
+      'Dasar SEO dan pengecekan peringkat di Google Search',
+      'Membaca performa Google Ads, kunjungan, dan analitik booking',
+      'Market research bisnis rental serta riset booking engine',
+    ],
+    tools: ['Google Search', 'Google Ads', 'Market Research', 'Booking Engine'],
+    relatedWeeks: [
+      { slug: 'week-02', code: 'W2', title: 'Minggu 2 — Mengenal SEO, WordPress, dan Google Ads' },
+      { slug: 'week-05', code: 'W5', title: 'Minggu 5 — Riset dan Perencanaan Website Rental' },
+      { slug: 'week-09', code: 'W9', title: 'Minggu 9 — Midtrans Sandbox & Riset Booking Engine' },
     ],
   },
   {
-    name: 'Frontend Development',
-    description:
-      'Membangun antarmuka responsif menggunakan CSS Grid dan Flexbox, menjaga konsistensi warna dan tipografi melalui custom properties, serta menambahkan interaksi ringan dengan JavaScript.',
-    tools: ['CSS Grid', 'Flexbox', 'JavaScript ES6', 'Google Fonts'],
-    relatedDays: [
-      { slug: 'day-06', label: 'Day 06 — Exploring Frontend Development' },
-      { slug: 'day-08', label: 'Day 08 — Website Customization' },
+    icon: 'layout',
+    track: 'CMS & Theme',
+    name: 'WordPress & Underscores Theme',
+    summary: 'Membangun blog dan landing page kustom berbasis WordPress sesuai standar revisi mentor.',
+    highlights: [
+      'Membuat blog dan memahami fundamental WordPress',
+      'Mengembangkan landing page Bali Wedding dengan Underscores Theme',
+      'Menindaklanjuti revisi tampilan dan perbaikan halaman hotel',
+    ],
+    tools: ['WordPress', 'Underscores Theme', 'HTML5', 'CSS3'],
+    relatedWeeks: [
+      { slug: 'week-02', code: 'W2', title: 'Minggu 2 — Mengenal SEO, WordPress, dan Google Ads' },
+      { slug: 'week-03', code: 'W3', title: 'Minggu 3 — Membangun Landing Page Pertama' },
+      { slug: 'week-14', code: 'W14', title: 'Minggu 14 — Revisi Landing Page WordPress Hotel' },
     ],
   },
   {
-    name: 'API Integration',
-    description:
-      'Menghubungkan komponen antarmuka dengan endpoint REST menggunakan fetch API, mengelola state loading dan error, serta memverifikasi struktur payload memakai API client.',
-    tools: ['Fetch API', 'Postman', 'JSON Schema', 'HTTP Status'],
-    relatedDays: [
-      { slug: 'day-07', label: 'Day 07 — Understanding API Integration' },
+    icon: 'code',
+    track: 'Backend',
+    name: 'Backend Development dengan Golang',
+    summary: 'Merancang struktur database hingga membangun modul inti backend untuk sistem undangan digital.',
+    highlights: [
+      'Merancang dan merevisi struktur tabel serta database migrations',
+      'Membangun modul auth, packages, template, add-ons, dan order',
+      'Iterasi penyesuaian handlers agar selaras dengan frontend',
+    ],
+    tools: ['Golang', 'Database Migrations', 'REST API', 'Handlers'],
+    relatedWeeks: [
+      { slug: 'week-07', code: 'W7', title: 'Minggu 7 — Database & Setup Backend Golang' },
+      { slug: 'week-08', code: 'W8', title: 'Minggu 8 — Modul Inti Backend Golang' },
+      { slug: 'week-13', code: 'W13', title: 'Minggu 13 — Iterasi Revisi Backend & Migrations' },
     ],
   },
   {
-    name: 'SEO Implementation',
-    description:
-      'Menerapkan fundamental SEO teknis: meta title dan description unik per halaman, tag Open Graph, hierarki heading tunggal, alt text deskriptif, sitemap.xml, dan robots.txt.',
-    tools: ['Semantic HTML', 'Open Graph', 'Sitemap.xml', 'Robots.txt'],
-    relatedDays: [
-      { slug: 'day-09', label: 'Day 09 — Learning SEO Implementation' },
+    icon: 'credit-card',
+    track: 'Integration',
+    name: 'Midtrans, OAuth & Google Drive',
+    summary: 'Menghubungkan backend dengan payment gateway, autentikasi aman, dan penyimpanan eksternal.',
+    highlights: [
+      'Integrasi endpoint payment dan pengujian di Midtrans Sandbox',
+      'Penerapan Google OAuth serta perbaikan autorisasi admin',
+      'Integrasi Google Drive untuk penyimpanan aset dan guest media',
+    ],
+    tools: ['Midtrans Sandbox', 'Google OAuth', 'Google Drive API', 'Role Access'],
+    relatedWeeks: [
+      { slug: 'week-09', code: 'W9', title: 'Minggu 9 — Integrasi Midtrans Sandbox' },
+      { slug: 'week-10', code: 'W10', title: 'Minggu 10 — Google OAuth & Autorisasi Admin' },
+      { slug: 'week-11', code: 'W11', title: 'Minggu 11 — Integrasi Google Drive & Alur Order' },
     ],
   },
   {
-    name: 'Website Optimization',
-    description:
-      'Mengukur performa halaman dengan Lighthouse, memperkecil ukuran gambar, menghindari render-blocking resource, dan memastikan layout stabil tanpa pergeseran visual (CLS).',
-    tools: ['Chrome DevTools', 'Lighthouse', 'Lazy Loading', 'SVG Optimization'],
-    relatedDays: [
-      { slug: 'day-10', label: 'Day 10 — Website Optimization' },
-      { slug: 'day-13', label: 'Day 13 — Website Revision and Improvement' },
+    icon: 'layers',
+    track: 'Fullstack',
+    name: 'Frontend Astro & Laravel 12',
+    summary: 'Mengembangkan website rental kendaraan dan proyek Alisha Rent secara terstruktur.',
+    highlights: [
+      'Menyusun section frontend Astro dan setup backend Laravel 12',
+      'Integrasi dashboard admin dan fitur multibahasa (switch language)',
+      'Debugging tampilan, revisi komponen, dan pembaruan favicon',
+    ],
+    tools: ['Astro', 'Laravel 12', 'Dashboard Admin', 'GitHub'],
+    relatedWeeks: [
+      { slug: 'week-06', code: 'W6', title: 'Minggu 6 — Fullstack Website Rental Motor Denpasar' },
+      { slug: 'week-12', code: 'W12', title: 'Minggu 12 — Integrasi Dashboard Admin' },
+      { slug: 'week-15', code: 'W15', title: 'Minggu 15 — Finalisasi Website Rental & Alisha Rent' },
     ],
   },
   {
-    name: 'System Testing',
-    description:
-      'Menyusun test case fungsional, memeriksa semua tautan navigasi, memvalidasi tampilan pada breakpoint mobile/tablet/desktop, serta mendokumentasikan hasil uji sebelum rilis.',
-    tools: ['Testing Checklist', 'Responsive Mode', 'Cross-Browser QA'],
-    relatedDays: [
-      { slug: 'day-11', label: 'Day 11 — Introduction to System Testing' },
-      { slug: 'day-15', label: 'Day 15 — Project Evaluation and Testing' },
+    icon: 'shield',
+    track: 'Quality Assurance',
+    name: 'System Testing & Bug Hunting',
+    summary: 'Memeriksa kualitas fungsional aplikasi dari sisi pengguna dan mencatat temuan secara sistematis.',
+    highlights: [
+      'Menguji modul website rental untuk error, broken image, dan logika',
+      'Testing aplikasi Sense (pasien) dan Medispro (dokter kecantikan)',
+      'Pencarian bug serta verifikasi input data wilayah dan operator Pikago',
+    ],
+    tools: ['Dokumen Pengujian', 'Sense', 'Medispro', 'Pikago'],
+    relatedWeeks: [
+      { slug: 'week-04', code: 'W4', title: 'Minggu 4 — Menguji Website Rental Kendaraan' },
+      { slug: 'week-08', code: 'W8', title: 'Minggu 8 — Testing Aplikasi Sense' },
+      { slug: 'week-12', code: 'W12', title: 'Minggu 12 — Input Data & Pengujian Pikago' },
+      { slug: 'week-13', code: 'W13', title: 'Minggu 13 — Testing Medispro' },
+      { slug: 'week-14', code: 'W14', title: 'Minggu 14 — Eksplorasi Bug Pikago' },
     ],
   },
   {
-    name: 'Debugging and Troubleshooting',
-    description:
-      'Melacak akar penyebab masalah secara sistematis menggunakan Console, Network tab, dan pemeriksaan log build daripada menebak perubahan kode secara acak.',
-    tools: ['DevTools Console', 'Network Inspector', 'Git Diff'],
-    relatedDays: [
-      { slug: 'day-12', label: 'Day 12 — Debugging and Troubleshooting' },
+    icon: 'pen',
+    track: 'Creative & Ops',
+    name: 'Konten Desain & Operasional Tim',
+    summary: 'Mendukung kebutuhan visual media sosial, riset konten, dan pengelolaan data operasional.',
+    highlights: [
+      'Membuat dan merevisi desain carousel Instagram untuk Pikago',
+      'Menyusun content plan edukasi, publikasi Threads, dan konten TikTok',
+      'Input data produk, operator mitra, serta jadwal Starfish Fast Cruise',
     ],
-  },
-  {
-    name: 'Communication and Teamwork',
-    description:
-      'Membiasakan daily check-in, melaporkan kendala teknis dengan konteks yang jelas, menerima review kode dari mentor, dan menjaga kerapian commit Git.',
-    tools: ['GitHub', 'Code Review', 'Daily Standup', 'Technical Notes'],
-    relatedDays: [
-      { slug: 'day-01', label: 'Day 01 — Starting a New Internship Journey' },
-      { slug: 'day-02', label: 'Day 02 — Understanding the Work Environment' },
-      { slug: 'day-16', label: 'Day 16 — Internship Reflection and Conclusion' },
+    tools: ['Instagram Carousel', 'Threads', 'TikTok', 'Content Plan'],
+    relatedWeeks: [
+      { slug: 'week-08', code: 'W8', title: 'Minggu 8 — Publikasi Konten Threads' },
+      { slug: 'week-11', code: 'W11', title: 'Minggu 11 — Desain Carousel Pikago & Input Data' },
+      { slug: 'week-14', code: 'W14', title: 'Minggu 14 — Produksi Konten Promosi' },
+      { slug: 'week-15', code: 'W15', title: 'Minggu 15 — Desain Pikago & Input Jadwal' },
     ],
   },
 ];
@@ -96,14 +155,14 @@ const learningCategories = [
 
 <BaseLayout
   title="What I Learned"
-  description="Rangkuman keterampilan teknis, tools yang digunakan, dan tautan jurnal terkait selama 16 hari magang di Kumtura Digital Solutions."
+  description="Rangkuman keterampilan, poin pembelajaran, tools yang digunakan, dan tautan jurnal mingguan selama magang di Kumtura Digital Solutions (Minggu 1–15)."
 >
   <section class="page-banner">
     <div class="container">
       <span class="mono-label page-banner__eyebrow">Skills &amp; Knowledge Map</span>
       <h1>What I Learned</h1>
       <p class="page-banner__lead">
-        Rangkuman sembilan bidang pembelajaran yang dikuasai selama 16 hari internship di Kumtura Digital Solutions, lengkap dengan tools dan artikel jurnal terkait.
+        Rangkuman bidang keterampilan yang dipelajari selama magang di Kumtura Digital Solutions dari Minggu 1 hingga Minggu 15, disusun per topik beserta tools dan tautan jurnal terkait.
       </p>
     </div>
   </section>
@@ -111,36 +170,69 @@ const learningCategories = [
   <section class="learning-section">
     <div class="container">
       <div class="learning-grid">
-        {learningCategories.map((item, idx) => (
+        {learningCategories.map((item) => (
           <article class="learning-card">
-            <div class="learning-card__head">
-              <span class="mono-label learning-card__num">{String(idx + 1).padStart(2, '0')}</span>
-              <h2>{item.name}</h2>
+            <div class="learning-card__header">
+              <div class="learning-card__icon" aria-hidden="true">
+                {item.icon === 'briefcase' && <Briefcase size={20} />}
+                {item.icon === 'search' && <Search size={20} />}
+                {item.icon === 'layout' && <LayoutTemplate size={20} />}
+                {item.icon === 'code' && <Code2 size={20} />}
+                {item.icon === 'credit-card' && <CreditCard size={20} />}
+                {item.icon === 'layers' && <Layers size={20} />}
+                {item.icon === 'shield' && <ShieldCheck size={20} />}
+                {item.icon === 'pen' && <PenTool size={20} />}
+              </div>
+
+              <div class="learning-card__title-wrap">
+                <h2>{item.name}</h2>
+              </div>
             </div>
 
-            <p class="learning-card__desc">{item.description}</p>
-
-            <div class="learning-card__tools">
-              <span class="mono-label learning-card__label">Tools</span>
-              <ul>
-                {item.tools.map((tool) => (
-                  <li class="tag tag--outline">{tool}</li>
-                ))}
-              </ul>
+            <div class="learning-card__track">
+              <span class="track-badge mono-label">{item.track}</span>
             </div>
 
-            <div class="learning-card__links">
-              <span class="mono-label learning-card__label">Jurnal Terkait</span>
-              <ul>
-                {item.relatedDays.map((day) => (
-                  <li>
-                    <a href={`/journal/${day.slug}`}>
-                      <span>{day.label}</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <p class="learning-card__summary">{item.summary}</p>
+
+            <ul class="learning-card__points">
+              {item.highlights.map((point) => (
+                <li>
+                  <span class="point-check" aria-hidden="true">
+                    <Check size={12} stroke-width={2.5} />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="learning-card__footer">
+              <div class="learning-card__group">
+                <span class="mono-label learning-card__label">Tools</span>
+                <ul class="chip-list">
+                  {item.tools.map((tool) => (
+                    <li class="tool-chip">{tool}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="learning-card__group">
+                <span class="mono-label learning-card__label">Jurnal Terkait</span>
+                <ul class="week-list">
+                  {item.relatedWeeks.map((week) => (
+                    <li>
+                      <a
+                        href={`/journal/${week.slug}`}
+                        class="week-chip mono-label"
+                        title={week.title}
+                        aria-label={week.title}
+                      >
+                        {week.code}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </article>
         ))}
@@ -189,36 +281,118 @@ const learningCategories = [
     }
   }
 
+  @media (min-width: 1024px) {
+    .learning-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
   .learning-card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-navy);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
   }
 
-  .learning-card__head {
+  .learning-card:hover {
+    border-color: var(--color-border-strong);
+    border-top-color: var(--color-navy);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .learning-card__header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
   }
 
-  .learning-card__num {
+  .learning-card__icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-soft-blue-subtle);
+    border: 1px solid var(--color-soft-blue);
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .learning-card__title-wrap {
+    min-width: 0;
+  }
+
+  .learning-card__header h2 {
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--color-navy);
+  }
+
+  .learning-card__track {
+    margin-top: var(--space-4);
+  }
+
+  .track-badge {
+    display: inline-block;
+    padding: 0.24rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-soft-blue-subtle);
     color: var(--color-steel);
+    font-weight: 500;
   }
 
-  .learning-card__head h2 {
-    font-size: var(--text-xl);
+  .learning-card__summary {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.65;
   }
 
-  .learning-card__desc {
+  .learning-card__points {
+    list-style: none;
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .learning-card__points li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: var(--space-2);
+    align-items: start;
     font-size: var(--text-sm);
     color: var(--color-text);
-    line-height: 1.7;
+    line-height: 1.5;
+  }
+
+  .point-check {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.15rem;
+    border-radius: 50%;
+    background-color: var(--color-soft-blue);
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .learning-card__footer {
+    margin-top: auto;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .learning-card__label {
@@ -227,38 +401,42 @@ const learningCategories = [
     margin-bottom: var(--space-2);
   }
 
-  .learning-card__tools ul {
+  .chip-list,
+  .week-list {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.4rem;
   }
 
-  .learning-card__links {
-    margin-top: auto;
-    padding-top: var(--space-4);
-    border-top: 1px dashed var(--color-border);
+  .tool-chip {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    line-height: 1.3;
   }
 
-  .learning-card__links ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .learning-card__links a {
+  .week-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
+    justify-content: center;
+    min-width: 34px;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-soft-blue);
     color: var(--color-navy);
+    font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
   }
 
-  .learning-card__links a:hover {
-    color: var(--color-steel);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .week-chip:hover {
+    background-color: var(--color-navy);
+    color: var(--color-surface);
   }
 </style>

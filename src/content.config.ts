@@ -3,13 +3,12 @@ import { glob } from 'astro/loaders';
 
 const journalCategories = [
   'Learning',
-  'Web Development',
-  'Backend Development',
-  'Frontend Development',
-  'SEO',
+  'Digital Marketing',
+  'WordPress',
   'System Testing',
-  'Project Development',
-  'Evaluation',
+  'Backend Development',
+  'Web Development',
+  'Fullstack Development',
 ] as const;
 
 const journal = defineCollection({
@@ -17,9 +16,10 @@ const journal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    day: z.number().int().min(1).max(16),
-    date: z.string(),
+    week: z.number().int().min(1).max(19),
+    dateRange: z.string(),
     category: z.enum(journalCategories),
+    status: z.enum(['published', 'upcoming']).default('published'),
     thumbnail: z.string(),
     thumbnailAlt: z.string(),
     tags: z.array(z.string()),

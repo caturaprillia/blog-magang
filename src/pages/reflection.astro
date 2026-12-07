@@ -1,165 +1,312 @@
 ---
-import { ArrowRight } from 'lucide-astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const heroDir = path.resolve(process.cwd(), 'public/images/hero');
+const allowedExt = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+
+let heroPhotos: string[] = [];
+if (fs.existsSync(heroDir)) {
+  heroPhotos = fs
+    .readdirSync(heroDir)
+    .filter((file) => allowedExt.has(path.extname(file).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .map((file) => `/images/hero/${encodeURIComponent(file)}`);
+}
+
+const overallPhotos = heroPhotos.slice(0, 3);
+const challengePhotos = heroPhotos.slice(3, 5).length > 0 ? heroPhotos.slice(3, 5) : heroPhotos.slice(0, 2);
 
 const memorableMoments = [
   {
-    day: 'Day 07',
-    title: 'Berhasil Menghubungkan Frontend dengan Endpoint API Pertama',
+    week: 'Minggu 6',
+    slug: 'week-06',
+    title: 'Memulai Proyek Fullstack Website Rental dengan Astro & Laravel 12',
     detail:
-      'Melihat data dari backend tampil rapi di antarmuka lengkap dengan penanganan state loading dan error menjadi titik balik pemahaman alur full-stack.',
+      'Merancang tujuh section utama frontend Astro sekaligus menyiapkan backend Laravel 12, database, dan repository GitHub untuk website rental motor Denpasar.',
   },
   {
-    day: 'Day 10',
-    title: 'Menaikkan Skor Performa dan Aksesibilitas Halaman',
+    week: 'Minggu 9',
+    slug: 'week-09',
+    title: 'Integrasi Payment Gateway Midtrans Sandbox',
     detail:
-      'Audit Lighthouse memperlihatkan dampak nyata dari optimasi gambar, semantic HTML, dan penghapusan aset yang tidak perlu.',
+      'Membangun modul order dan payment pada backend Golang, menguji endpoint di lingkungan sandbox, serta menyelesaikan debugging integrasi transaksi.',
   },
   {
-    day: 'Day 15',
-    title: 'Evaluasi Akhir Bersama Mentor di Kumtura Digital Solutions',
+    week: 'Minggu 11',
+    slug: 'week-11',
+    title: 'Integrasi Google Drive untuk Aset & Guest Media',
     detail:
-      'Meninjau seluruh checklist pengujian bersama mentor memberi sudut pandang baru tentang detail kecil yang menentukan kualitas produk siap rilis.',
+      'Menghubungkan backend project akhir dengan Google Drive sebagai penyimpanan aset sekaligus menyelaraskan logika order dengan alur bisnis.',
   },
 ];
 
 const challenges = [
   {
-    problem: 'Membiasakan diri dengan standar struktur kode dan alur Git tim.',
+    problem:
+      'Mengerjakan fondasi backend Golang project akhir secara paralel dengan perbaikan bug pada proyek website rental kendaraan.',
     resolution:
-      'Membaca dokumentasi proyek secara menyeluruh di hari-hari awal, membuat branch terpisah untuk tiap fitur, dan meminta review singkat sebelum merge.',
+      'Memastikan desain database didiskusikan dan direvisi sebelum migrasi, lalu menyelesaikan perbaikan bug frontend dan backend secara bertahap berdasarkan prioritas.',
   },
   {
-    problem: 'Menemukan bug tata letak pada layar sempit (320px–480px) setelah tampilan desktop selesai.',
+    problem:
+      'Menangani kendala integrasi pihak ketiga (Midtrans Sandbox, Google OAuth, autorisasi admin) dan penyesuaian handler saat integrasi dengan frontend.',
     resolution:
-      'Mengubah kebiasaan kerja menjadi mobile-first dan selalu menguji setiap komponen di tiga breakpoint utama menggunakan DevTools.',
+      'Melakukan pengujian berulang pada lingkungan sandbox, memeriksa kembali aturan hak akses antar peran, dan melakukan revisi migrasi serta handlers secara iteratif.',
   },
   {
-    problem: 'Menyeimbangkan waktu antara eksplorasi fitur baru dan penulisan dokumentasi harian.',
+    problem:
+      'Menangani proyek dan tugas lintas bidang sekaligus—mulai dari testing Pikago, Sense, dan Medispro, revisi beberapa website klien, hingga desain konten.',
     resolution:
-      'Menyisihkan 20 menit terakhir setiap hari untuk merangkum aktivitas, kendala, dan solusi saat konteksnya masih segar.',
+      'Menjaga pencatatan temuan bug yang terstruktur dan menyesuaikan fokus sesuai jadwal agar setiap pekerjaan tetap tuntas dengan teliti.',
   },
 ];
 
+const skillsImproved = [
+  'Membangun backend Golang dengan migrations, auth, Google OAuth, Midtrans Sandbox, dan Google Drive.',
+  'Mengembangkan dan merevisi website fullstack menggunakan Astro, Laravel 12, serta fitur multibahasa.',
+  'Melakukan system testing dan pencarian bug pada website rental, Sense, Medispro, dan Pikago.',
+  'Menyeimbangkan beberapa proyek sekaligus bersama kebutuhan desain konten dan input data operasional.',
+];
+
+const lessonsLearned = [
+  'Proyek yang baik dimulai dari riset, pemahaman kebutuhan, dan project planning.',
+  'Pengujian sistem sama pentingnya dengan tahap penulisan kode.',
+  'Evaluasi dan revisi dari mentor adalah bagian wajar untuk meningkatkan kualitas hasil kerja.',
+  'Keberhasilan website juga dipengaruhi visibilitas di mesin pencari, bukan hanya tampilannya.',
+];
+
 const futureGoals = [
-  'Memperdalam TypeScript dan pengujian otomatis (unit serta end-to-end testing) untuk proyek web berskala lebih besar.',
-  'Mempelajari integrasi CI/CD dan monitoring performa produksi setelah deployment.',
-  'Membangun studi kasus proyek tambahan di portofolio pribadi dengan dokumentasi arsitektur yang sama terstrukturnya.',
-  'Memperkuat kemampuan optimasi SEO teknis dan aksesibilitas WCAG pada setiap website yang dikerjakan.',
+  'Menyelesaikan rangkaian akhir pengembangan Alisha Rent dan penyempurnaan seluruh fitur project akhir hingga akhir periode magang.',
+  'Memperdalam arsitektur backend Golang, keamanan autentikasi/autorisasi, serta integrasi layanan pihak ketiga pada skala produksi.',
+  'Melengkapi dokumentasi minggu-minggu terakhir (Minggu 16–19) hingga penutupan magang pada 31 Desember 2026.',
+  'Mempertahankan kebiasaan pengujian sistem yang teliti dan dokumentasi proyek yang rapi pada setiap karya berikutnya.',
 ];
 ---
 
 <BaseLayout
   title="Reflection"
-  description="Refleksi menyeluruh dari 16 hari kegiatan internship di Kumtura Digital Solutions: pengalaman berkesan, tantangan, perkembangan skill, dan rencana belajar."
+  description="Refleksi perjalanan magang 19 minggu (24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions."
 >
   <section class="page-banner">
     <div class="container">
-      <span class="mono-label page-banner__eyebrow">Post-Internship Review</span>
+      <span class="mono-label page-banner__eyebrow">Internship Review · 24 Agt – 31 Des 2026</span>
       <h1>Reflection</h1>
       <p class="page-banner__lead">
-        Catatan evaluasi pribadi setelah menyelesaikan 16 hari magang di Kumtura Digital Solutions—merangkum pengalaman, tantangan, perkembangan keterampilan, dan target selanjutnya.
+        Catatan refleksi perjalanan magang 19 minggu di Kumtura Digital Solutions—merangkum pengalaman lapangan, momen penting, tantangan teknis, dan arah pengembangan selanjutnya.
       </p>
     </div>
   </section>
 
-  <div class="container reflection-wrap">
-    <section class="reflection-block">
-      <span class="mono-label block-eyebrow">01 · Overall Experience</span>
-      <h2>Pengalaman Menyeluruh Selama 16 Hari</h2>
-      <p>
-        Enam belas hari di Kumtura Digital Solutions memberi gambaran konkret tentang bagaimana sebuah website dirancang, dibangun, dioptimasi, dan diuji sebelum digunakan pengguna akhir. Jika di perkuliahan fokus utama sering berhenti pada program yang berjalan di lokal, di lingkungan kerja setiap detail—mulai dari keterbacaan kode, konsistensi antarmuka, SEO teknis, hingga pengujian lintas perangkat—menjadi bagian yang tidak terpisahkan dari definisi selesai.
-      </p>
-      <p>
-        Ritme kerja harian yang terstruktur membantu saya bekerja lebih tenang dan terukur. Setiap tugas dipecah menjadi target kecil, dievaluasi bersama mentor, lalu didokumentasikan agar perkembangan dari hari ke hari terlihat jelas.
-      </p>
-    </section>
+  <!-- 1. Overall Experience (Editorial Split + Visual Collage) -->
+  <section class="ref-section ref-section--surface" aria-labelledby="overall-heading">
+    <div class="container overall-grid">
+      <div class="overall-copy">
+        <span class="mono-label section-eyebrow">Overall Experience</span>
+        <h2 id="overall-heading">Pengalaman Menjalani Magang di Kumtura Digital Solutions</h2>
+        <div class="overall-prose">
+          <p>
+            Lima belas minggu pertama dari total 19 minggu masa magang (24 Agustus – 31 Desember 2026) membawa saya melewati rentang pekerjaan yang sangat luas: mulai dari pengenalan SOP, SEO dan Google Ads, WordPress dan Underscores Theme, pengujian website rental, pengembangan fullstack Astro dan Laravel 12, hingga membangun backend Golang lengkap dengan integrasi Midtrans Sandbox, Google OAuth, Google Drive, dan dashboard admin.
+          </p>
+          <p>
+            Selain pengembangan perangkat lunak, keterlibatan dalam testing aplikasi klien (Sense, Medispro, Pikago), riset booking engine, serta pembuatan konten desain melatih fleksibilitas dan ketelitian saya dalam bekerja di lingkungan agensi digital.
+          </p>
+        </div>
 
-    <section class="reflection-block">
-      <span class="mono-label block-eyebrow">02 · Most Memorable Experiences</span>
-      <h2>Momen Paling Berkesan</h2>
-      <div class="moment-list">
+        <dl class="overall-highlights">
+          <div>
+            <dt class="mono-label">Periode</dt>
+            <dd>24 Agt – 31 Des 2026</dd>
+          </div>
+          <div>
+            <dt class="mono-label">Fokus Utama</dt>
+            <dd>Backend Golang, Astro, Laravel 12, QA</dd>
+          </div>
+        </dl>
+      </div>
+
+      {overallPhotos.length > 0 && (
+        <div class="photo-collage">
+          <figure class="photo-collage__main">
+            <img
+              src={overallPhotos[0]}
+              alt="Dokumentasi kegiatan magang di Kumtura Digital Solutions"
+              width="720"
+              height="480"
+              loading="eager"
+            />
+          </figure>
+          {overallPhotos.length > 1 && (
+            <div class="photo-collage__sub">
+              {overallPhotos.slice(1, 3).map((src, i) => (
+                <figure class="photo-collage__thumb">
+                  <img
+                    src={src}
+                    alt={`Suasana dan dokumentasi pekerjaan magang ${i + 2}`}
+                    width="360"
+                    height="240"
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+            </div>
+          )}
+          <p class="photo-caption mono-label">Dokumentasi perjalanan magang di Kumtura Digital Solutions</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 2. Most Memorable Experiences -->
+  <section class="ref-section" aria-labelledby="moments-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label section-eyebrow">Most Memorable Experiences</span>
+        <h2 id="moments-heading">Momen Paling Berkesan Sejauh Ini</h2>
+      </div>
+
+      <div class="moment-grid">
         {memorableMoments.map((item) => (
           <article class="moment-card">
-            <span class="tag">{item.day}</span>
+            <span class="tag">{item.week}</span>
             <h3>{item.title}</h3>
             <p>{item.detail}</p>
+            <a href={`/journal/${item.slug}`} class="moment-link">
+              <span>Baca catatan {item.week}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           </article>
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="reflection-block">
-      <span class="mono-label block-eyebrow">03 · Challenges Encountered</span>
-      <h2>Tantangan dan Cara Mengatasinya</h2>
-      <div class="challenge-list">
-        {challenges.map((item) => (
-          <div class="challenge-row">
-            <div>
-              <span class="mono-label challenge-label">Tantangan</span>
-              <p class="challenge-problem">{item.problem}</p>
-            </div>
-            <div>
-              <span class="mono-label challenge-label">Pendekatan Penyelesaian</span>
-              <p class="challenge-solution">{item.resolution}</p>
-            </div>
+  <!-- 3. Challenges & Solutions (Split with Photography) -->
+  <section class="ref-section ref-section--surface" aria-labelledby="challenges-heading">
+    <div class="container challenges-grid">
+      <div class="challenges-media">
+        <span class="mono-label section-eyebrow">Challenges &amp; Solutions</span>
+        <h2 id="challenges-heading">Tantangan di Lapangan dan Cara Mengatasinya</h2>
+        <p class="challenges-intro">
+          Bekerja di lingkungan agensi menuntut ketelitian saat menghadapi bug paralel, integrasi layanan eksternal, dan pergantian konteks proyek.
+        </p>
+
+        {challengePhotos.length > 0 && (
+          <div class="challenge-gallery">
+            {challengePhotos.map((src, idx) => (
+              <figure class="challenge-photo">
+                <img
+                  src={src}
+                  alt={`Dokumentasi pengerjaan proyek dan debugging magang ${idx + 1}`}
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                />
+              </figure>
+            ))}
           </div>
-        ))}
+        )}
       </div>
-    </section>
 
-    <section class="reflection-block">
-      <span class="mono-label block-eyebrow">04 · Skills Improvement &amp; Lessons Learned</span>
-      <h2>Perkembangan Keterampilan dan Pelajaran Utama</h2>
-      <div class="two-col">
-        <div class="sub-panel">
-          <h3>Peningkatan Keterampilan</h3>
-          <ul>
-            <li>Menyusun komponen web modular yang mudah dirawat dan digunakan ulang.</li>
-            <li>Memahami keterkaitan antara struktur HTML semantik, performa halaman, dan SEO.</li>
-            <li>Melakukan debugging berbasis bukti melalui DevTools dan log sistem.</li>
-            <li>Menyampaikan progres serta hambatan teknis secara ringkas kepada mentor.</li>
-          </ul>
-        </div>
-        <div class="sub-panel">
-          <h3>Pelajaran yang Dibawa Pulang</h3>
-          <ul>
-            <li>Perencanaan struktur sebelum menulis kode menghemat banyak waktu revisi.</li>
-            <li>Pengujian bukan tahap tambahan di akhir, melainkan bagian inti dari pengembangan.</li>
-            <li>Dokumentasi yang rapi memudahkan diri sendiri maupun rekan tim di kemudian hari.</li>
-            <li>Konsistensi belajar sedikit demi sedikit setiap hari menghasilkan kemajuan nyata.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="reflection-block">
-      <span class="mono-label block-eyebrow">05 · Future Learning Goals</span>
-      <h2>Rencana Pengembangan Selanjutnya</h2>
-      <ol class="goals-numbered">
-        {futureGoals.map((goal) => (
-          <li>{goal}</li>
+      <ol class="challenge-list">
+        {challenges.map((item, idx) => (
+          <li class="challenge-item">
+            <span class="challenge-index mono-label">{String(idx + 1).padStart(2, '0')}</span>
+            <div class="challenge-body">
+              <div class="challenge-pair">
+                <span class="mono-label challenge-tag">Tantangan</span>
+                <p class="challenge-problem">{item.problem}</p>
+              </div>
+              <div class="challenge-pair">
+                <span class="mono-label challenge-tag challenge-tag--sol">Pendekatan Penyelesaian</span>
+                <p class="challenge-solution">{item.resolution}</p>
+              </div>
+            </div>
+          </li>
         ))}
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="closing-statement">
-      <span class="mono-label closing-statement__label">06 · Closing Statement</span>
-      <blockquote>
-        “Every day is a new opportunity to learn, every challenge is a chance to grow, and every experience becomes part of the journey.”
-      </blockquote>
-      <p>
-        Terima kasih kepada tim dan mentor di Kumtura Digital Solutions atas bimbingan, ruang diskusi, serta kesempatan belajar langsung selama 16 hari ini. Dokumentasi ini menjadi pijakan awal untuk terus membangun karya web yang lebih matang.
-      </p>
-      <div class="closing-statement__actions">
-        <a href="/journal" class="btn btn--light">
-          <span>Jelajahi Ulang Daily Journal</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
-        <a href="/learning" class="btn btn--ghost-light">Lihat What I Learned</a>
+  <!-- 4. Skills Improvement & Lessons Learned -->
+  <section class="ref-section" aria-labelledby="growth-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label section-eyebrow">Growth &amp; Takeaways</span>
+        <h2 id="growth-heading">Perkembangan Keterampilan &amp; Pelajaran Utama</h2>
       </div>
-    </section>
-  </div>
+
+      <div class="growth-grid">
+        <div class="growth-panel">
+          <h3>Peningkatan Keterampilan</h3>
+          <ul class="check-list">
+            {skillsImproved.map((point) => (
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <Check size={12} stroke-width={2.5} />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="growth-panel">
+          <h3>Pelajaran yang Dibawa</h3>
+          <ul class="check-list">
+            {lessonsLearned.map((point) => (
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <Check size={12} stroke-width={2.5} />
+                </span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Future Goals + Closing Statement -->
+  <section class="ref-section ref-section--surface ref-section--closing" aria-labelledby="goals-heading">
+    <div class="container">
+      <div class="goals-block">
+        <div class="section-head">
+          <span class="mono-label section-eyebrow">Future Learning Goals</span>
+          <h2 id="goals-heading">Target Pengembangan Hingga Minggu 19</h2>
+        </div>
+
+        <ol class="goals-grid">
+          {futureGoals.map((goal, idx) => (
+            <li class="goal-item">
+              <span class="mono-label goal-num">{String(idx + 1).padStart(2, '0')}</span>
+              <p>{goal}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="closing-statement">
+        <span class="mono-label closing-statement__label">Closing Statement</span>
+        <blockquote>
+          “Every week is a new opportunity to learn, every challenge is a chance to grow, and every experience becomes part of the journey.”
+        </blockquote>
+        <p>
+          Halaman refleksi ini akan terus dilengkapi seiring penambahan catatan Minggu 16 hingga Minggu 19 di Kumtura Digital Solutions sampai 31 Desember 2026.
+        </p>
+        <div class="closing-statement__actions">
+          <a href="/journal" class="btn btn--light">
+            <span>Jelajahi Weekly Journal</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/learning" class="btn btn--ghost-light">Lihat What I Learned</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -186,65 +333,154 @@ const futureGoals = [
     max-width: 64ch;
   }
 
-  .reflection-wrap {
-    max-width: 920px;
-    padding-block: var(--space-12) var(--space-16);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+  .ref-section {
+    padding-block: var(--space-16);
   }
 
-  .reflection-block {
+  .ref-section--surface {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
+    border-block: 1px solid var(--color-border);
   }
 
-  @media (min-width: 768px) {
-    .reflection-block {
-      padding: var(--space-8) var(--space-10);
-    }
+  .ref-section--closing {
+    border-bottom: none;
   }
 
-  .block-eyebrow {
+  .section-eyebrow {
     display: inline-block;
     color: var(--color-steel);
     margin-bottom: var(--space-2);
   }
 
-  .reflection-block h2 {
-    font-size: var(--text-2xl);
-    margin-bottom: var(--space-4);
+  .section-head {
+    max-width: 62ch;
+    margin-bottom: var(--space-8);
   }
 
-  .reflection-block > p + p {
-    margin-top: var(--space-4);
+  .section-head h2 {
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
   }
 
-  .moment-list {
+  /* 1. Overall Experience */
+  .overall-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .overall-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-12);
+    }
+  }
+
+  .overall-copy h2 {
+    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+    margin-bottom: var(--space-5);
+  }
+
+  .overall-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .overall-highlights {
+    margin: var(--space-8) 0 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-4);
-    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 540px) {
+    .overall-highlights {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .overall-highlights dt {
+    color: var(--color-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .overall-highlights dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: var(--text-sm);
+  }
+
+  .photo-collage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .photo-collage figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .photo-collage__main img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .photo-collage__sub {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .photo-collage__thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .photo-caption {
+    color: var(--color-muted);
+    margin-top: var(--space-1);
+  }
+
+  /* 2. Most Memorable Moments */
+  .moment-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
   }
 
   @media (min-width: 768px) {
-    .moment-list {
+    .moment-grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
   .moment-card {
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
+    border-top: 3px solid var(--color-navy);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
   }
 
   .moment-card h3 {
     font-size: var(--text-base);
-    margin-top: var(--space-3);
+    line-height: 1.4;
+    margin-top: var(--space-4);
     margin-bottom: var(--space-2);
   }
 
@@ -252,89 +488,223 @@ const futureGoals = [
     font-size: var(--text-sm);
     color: var(--color-muted);
     line-height: 1.65;
+    flex: 1;
+    margin-bottom: var(--space-5);
   }
 
-  .challenge-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin-top: var(--space-4);
+  .moment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+    align-self: flex-start;
   }
 
-  .challenge-row {
+  .moment-link:hover {
+    color: var(--color-steel);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* 3. Challenges & Solutions */
+  .challenges-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    gap: var(--space-10);
+    align-items: start;
   }
 
-  @media (min-width: 768px) {
-    .challenge-row {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-6);
+  @media (min-width: 1024px) {
+    .challenges-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-12);
     }
   }
 
-  .challenge-label {
-    display: block;
+  .challenges-media h2 {
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  }
+
+  .challenges-intro {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.7;
+    max-width: 48ch;
+  }
+
+  .challenge-gallery {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 540px) and (max-width: 1023px) {
+    .challenge-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .challenge-photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .challenge-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .challenge-list {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .challenge-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .challenge-index {
     color: var(--color-steel);
-    margin-bottom: var(--space-1);
+    padding-top: 0.15rem;
+  }
+
+  .challenge-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .challenge-tag {
+    display: inline-block;
+    color: var(--color-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .challenge-tag--sol {
+    color: var(--color-steel);
   }
 
   .challenge-problem {
     font-weight: 600;
     color: var(--color-navy);
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
+    line-height: 1.55;
   }
 
   .challenge-solution {
     font-size: var(--text-sm);
     color: var(--color-text);
+    line-height: 1.7;
   }
 
-  .two-col {
+  /* 4. Growth & Takeaways */
+  .growth-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-5);
-    margin-top: var(--space-4);
+    gap: var(--space-6);
   }
 
   @media (min-width: 768px) {
-    .two-col {
-      grid-template-columns: 1fr 1fr;
+    .growth-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  .sub-panel {
-    background-color: var(--color-bg);
+  .growth-panel {
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
   }
 
-  .sub-panel h3 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-3);
+  @media (min-width: 768px) {
+    .growth-panel {
+      padding: var(--space-8);
+    }
   }
 
-  .sub-panel ul {
-    padding-left: 1.2rem;
+  .growth-panel h3 {
+    font-size: var(--text-xl);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .check-list {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-4);
+  }
+
+  .check-list li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: var(--space-3);
+    align-items: start;
     font-size: var(--text-sm);
     color: var(--color-text);
+    line-height: 1.65;
   }
 
-  .goals-numbered {
-    padding-left: 1.3rem;
-    display: flex;
-    flex-direction: column;
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.2rem;
+    border-radius: 50%;
+    background-color: var(--color-soft-blue);
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 5. Goals & Closing */
+  .goals-block {
+    margin-bottom: var(--space-12);
+  }
+
+  .goals-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .goals-grid {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--space-10);
+    }
+  }
+
+  .goal-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
     gap: var(--space-3);
-    margin-top: var(--space-3);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    line-height: 1.65;
+  }
+
+  .goal-num {
+    color: var(--color-steel);
+    padding-top: 0.2rem;
   }
 
   .closing-statement {
@@ -346,7 +716,7 @@ const futureGoals = [
 
   @media (min-width: 768px) {
     .closing-statement {
-      padding: var(--space-10);
+      padding: var(--space-12);
     }
   }
 
@@ -363,6 +733,7 @@ const futureGoals = [
     font-weight: 700;
     line-height: 1.4;
     color: var(--color-surface);
+    max-width: 44ch;
   }
 
   .closing-statement p {

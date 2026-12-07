@@ -5,27 +5,31 @@ import SectionTitle from '../components/SectionTitle.astro';
 
 const techFocus = [
   {
-    name: 'Frontend & Static Web Architecture',
-    detail: 'Membangun antarmuka semantik, responsif, dan cepat menggunakan HTML5, CSS3, JavaScript, serta Astro SSG.',
+    name: 'Frontend & Fullstack Web Development',
+    detail:
+      'Mengembangkan website rental kendaraan, Alisha Rent, dan landing page menggunakan Astro, Laravel 12, serta WordPress (Underscores Theme), termasuk dashboard admin dan fitur multibahasa.',
   },
   {
-    name: 'Backend & API Integration',
-    detail: 'Memahami struktur endpoint REST, validasi payload, pengelolaan error HTTP, serta konsumsi API di sisi klien.',
+    name: 'Backend Golang & Integrasi Layanan',
+    detail:
+      'Merancang struktur database dan migrations dengan Golang, membangun modul auth, packages, add-ons, order, serta integrasi Midtrans Sandbox, Google OAuth, autorisasi admin, dan Google Drive.',
   },
   {
-    name: 'Technical SEO & Web Performance',
-    detail: 'Menyusun metadata, Open Graph, struktur heading, sitemap, robots.txt, serta menjaga efisiensi ukuran aset.',
+    name: 'SEO, Google Ads & Riset Produk',
+    detail:
+      'Mempelajari optimasi mesin pencari (SEO), pembacaan performa dan analitik Google Ads, market research bisnis rental, serta riset channel manager dan booking engine.',
   },
   {
-    name: 'Quality Assurance & System Testing',
-    detail: 'Menjalankan pengujian fungsional, pengujian lintas perangkat, debugging sistematis, dan pencatatan bug.',
+    name: 'System Testing & Quality Assurance',
+    detail:
+      'Melakukan pengujian fungsional, pencarian bug, dan penyusunan dokumen pengujian pada website rental kendaraan, aplikasi Sense, aplikasi Medispro, serta platform Pikago.',
   },
 ];
 
 const goals = [
   'Memahami alur kerja pengembangan web di lingkungan agensi digital secara langsung.',
   'Menerapkan materi perkuliahan pada pengerjaan proyek nyata dengan standar kualitas produksi.',
-  'Melatih kedisiplinan dokumentasi teknis melalui pencatatan progres harian selama 16 hari.',
+  'Melatih kedisiplinan dokumentasi teknis melalui pencatatan progres mingguan selama 19 minggu.',
   'Meningkatkan kemampuan kolaborasi, komunikasi teknis, dan penerimaan umpan balik dari mentor.',
 ];
 ---
@@ -49,14 +53,14 @@ const goals = [
       <aside class="profile-card">
         <div class="profile-photo">
           <img
-            src="/images/profile/avatar.svg"
-            alt="Ilustrasi profil penulis INTERN.LOG"
-            width="360"
-            height="360"
+            src="/images/profile/profile.jpeg"
+            alt="Foto profil Ayu Ngurah Catur Aprillia Dewi"
+            width="420"
+            height="380"
           />
         </div>
         <div class="profile-card__body">
-          <h2 class="profile-name">Catur Aprilia</h2>
+          <h2 class="profile-name">Ayu Ngurah Catur Aprillia Dewi</h2>
           <p class="profile-role mono-label">Web Development Intern</p>
 
           <dl class="profile-meta">
@@ -65,14 +69,14 @@ const goals = [
                 <GraduationCap size={15} aria-hidden="true" />
                 <span>Universitas</span>
               </dt>
-              <dd>Universitas Teknologi Digital Indonesia</dd>
+              <dd>Universitas Pendidikan Ganesha</dd>
             </div>
             <div>
               <dt>
                 <BookOpen size={15} aria-hidden="true" />
                 <span>Program Studi</span>
               </dt>
-              <dd>S1 Informatika</dd>
+              <dd>S1 Sistem Informasi</dd>
             </div>
             <div>
               <dt>
@@ -86,7 +90,7 @@ const goals = [
                 <Target size={15} aria-hidden="true" />
                 <span>Periode</span>
               </dt>
-              <dd>16 Hari · Desember 2026</dd>
+              <dd>19 Minggu · 24 Agt – 31 Des 2026</dd>
             </div>
           </dl>
         </div>
@@ -100,10 +104,10 @@ const goals = [
           />
           <div class="bio-text">
             <p>
-              Saya adalah mahasiswa Program Studi Informatika yang memiliki minat kuat pada pengembangan web, arsitektur antarmuka yang bersih, serta pengelolaan kualitas perangkat lunak. Melalui website <strong>INTERN.LOG</strong>, saya mendokumentasikan seluruh proses belajar selama 16 hari menjalani internship di <strong>Kumtura Digital Solutions</strong>.
+              Saya adalah mahasiswa Program Studi Sistem Informasi yang memiliki minat kuat pada pengembangan web, arsitektur antarmuka yang bersih, serta pengelolaan kualitas perangkat lunak. Melalui website <strong>INTERN.LOG</strong>, saya mendokumentasikan seluruh proses belajar selama 19 minggu (24 Agustus – 31 Desember 2026) menjalani internship di <strong>Kumtura Digital Solutions</strong>.
             </p>
             <p>
-              Bagi saya, menulis dokumentasi harian bukan sekadar memenuhi laporan akademik, melainkan cara untuk memeriksa ulang apa yang benar-benar dipahami, mencatat solusi dari kendala teknis yang ditemui, dan membangun portofolio kerja yang transparan bagi dosen pembimbing maupun mentor.
+              Bagi saya, menulis dokumentasi mingguan bukan sekadar memenuhi laporan akademik, melainkan cara untuk memeriksa ulang apa yang benar-benar dipahami, mencatat proses pengerjaan serta hasil dari setiap tahap proyek, dan membangun portofolio kerja yang transparan bagi dosen pembimbing maupun mentor.
             </p>
           </div>
         </section>
@@ -137,7 +141,7 @@ const goals = [
 
         <div class="about-cta">
           <a href="/journal" class="btn btn--primary">
-            <span>Baca Catatan Harian</span>
+            <span>Baca Catatan Mingguan</span>
             <ArrowRight size={16} aria-hidden="true" />
           </a>
           <a href="/learning" class="btn btn--outline">Lihat Rangkuman Pembelajaran</a>
@@ -203,18 +207,18 @@ const goals = [
   }
 
   .profile-photo {
-    background-color: var(--color-soft-blue-subtle);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-6);
+    background-color: transparent;
+    padding: var(--space-6) var(--space-6) 0;
     display: flex;
     justify-content: center;
   }
 
   .profile-photo img {
-    width: 180px;
-    height: 180px;
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    object-position: center top;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
   }
 
   .profile-card__body {

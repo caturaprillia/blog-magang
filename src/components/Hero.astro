@@ -1,97 +1,237 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { ArrowRight } from 'lucide-astro';
 
 interface Props {
-  totalDays?: number;
+  publishedWeeks?: number;
+  totalWeeks?: number;
 }
 
-const { totalDays = 16 } = Astro.props;
+const { publishedWeeks = 15, totalWeeks = 19 } = Astro.props;
+
+const heroDir = path.resolve(process.cwd(), 'public/images/hero');
+const allowedExt = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+
+let heroImages: { src: string; alt: string }[] = [];
+
+if (fs.existsSync(heroDir)) {
+  const files = fs
+    .readdirSync(heroDir)
+    .filter((file) => allowedExt.has(path.extname(file).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+
+  heroImages = files.map((file, idx) => ({
+    src: `/images/hero/${encodeURIComponent(file)}`,
+    alt: `Dokumentasi kegiatan magang di Kumtura Digital Solutions — foto ${idx + 1}`,
+  }));
+}
+
+const hasMultiple = heroImages.length > 1;
 ---
 
-<section class="hero">
-  <div class="container hero-grid">
+<section class="hero" aria-label="Pengantar INTERN.LOG dan dokumentasi foto magang">
+  <div class="hero-slides" data-hero-slides aria-hidden="true">
+    {heroImages.map((img, idx) => (
+      <div class:list={['hero-slide', { 'is-active': idx === 0 }]} data-slide={idx}>
+        <img
+          src={img.src}
+          alt=""
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          decoding={idx === 0 ? 'sync' : 'async'}
+          fetchpriority={idx === 0 ? 'high' : 'auto'}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
     <div class="hero-copy fade-in">
-      <p class="hero-kicker mono-label">Kumtura Digital Solutions · Internship Record</p>
-      <h1 class="hero-title">16 Days of Learning, Building &amp; Growing.</h1>
+      <p class="hero-kicker mono-label">
+        Kumtura Digital Solutions · 24 Agt – 31 Des 2026 
+      </p>
+      <h1 class="hero-title">19 Weeks of Learning, Building &amp; Growing.</h1>
       <p class="hero-desc">
-        INTERN.LOG mendokumentasikan kegiatan magang selama 16 hari secara terstruktur—dari pengenalan lingkungan kerja, pengembangan frontend dan backend, integrasi API, implementasi SEO, hingga pengujian sistem.
+        INTERN.LOG mendokumentasikan perjalanan magang selama 19 minggu dalam format cerita mingguan—mulai dari pengenalan lingkungan kerja, SEO, WordPress, Google Ads, system testing, hingga pengembangan fullstack dengan Astro, Laravel 12, dan Golang.
       </p>
       <div class="hero-actions">
-        <a href="/journal" class="btn btn--primary">
+        <a href="/journal" class="btn btn--light">
           <span>Explore My Journal</span>
           <ArrowRight size={16} aria-hidden="true" />
         </a>
-        <a href="/about" class="btn btn--outline">Profil &amp; Tujuan Magang</a>
+        <a href="/about" class="btn btn--ghost-light">Profil &amp; Tujuan Magang</a>
       </div>
     </div>
 
-    <aside class="hero-ledger fade-in" aria-label="Ringkasan arsip 16 hari">
-      <div class="ledger-header">
-        <span class="mono-label">ARCHIVE LEDGER</span>
-        <span class="mono-label ledger-status">DAY 01–{String(totalDays).padStart(2, '0')}</span>
+    {hasMultiple && (
+      <div class="hero-bullets" role="tablist" aria-label="Indikator pergeseran foto hero">
+        {heroImages.map((_, idx) => (
+          <button
+            type="button"
+            class:list={['hero-bullet', { 'is-active': idx === 0 }]}
+            data-slide-to={idx}
+            aria-label={`Tampilkan foto ${idx + 1} dari ${heroImages.length}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            role="tab"
+          />
+        ))}
       </div>
-      <dl class="ledger-rows">
-        <div class="ledger-row">
-          <dt>Organisasi</dt>
-          <dd>Kumtura Digital Solutions</dd>
-        </div>
-        <div class="ledger-row">
-          <dt>Durasi</dt>
-          <dd>{totalDays} Hari Kerja Aktif</dd>
-        </div>
-        <div class="ledger-row">
-          <dt>Periode</dt>
-          <dd>Desember 2026</dd>
-        </div>
-        <div class="ledger-row">
-          <dt>Fokus Utama</dt>
-          <dd>Web Dev · SEO · System Testing</dd>
-        </div>
-      </dl>
-      <div class="ledger-bar" aria-hidden="true">
-        <div class="ledger-bar__fill"></div>
-      </div>
-      <p class="ledger-caption mono-label">16 / 16 Catatan Harian Terdokumentasi</p>
-    </aside>
+    )}
   </div>
 </section>
 
+<script>
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+  const bullets = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slide-to]'));
+
+  if (slides.length > 1) {
+    let current = 0;
+    const total = slides.length;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timerId: number | undefined;
+
+    const render = (index: number) => {
+      current = (index + total) % total;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current);
+      });
+
+      bullets.forEach((bullet, i) => {
+        const active = i === current;
+        bullet.classList.toggle('is-active', active);
+        bullet.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const stopTimer = () => {
+      if (timerId !== undefined) {
+        window.clearInterval(timerId);
+        timerId = undefined;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (!prefersReduced) {
+        timerId = window.setInterval(() => render(current + 1), 5000);
+      }
+    };
+
+    bullets.forEach((bullet) => {
+      bullet.addEventListener('click', () => {
+        const idx = Number(bullet.dataset.slideTo ?? 0);
+        render(idx);
+        startTimer();
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+
+    startTimer();
+  }
+</script>
+
 <style>
   .hero {
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    padding-block: var(--space-16) var(--space-20);
+    position: relative;
+    min-height: clamp(500px, 70vh, 660px);
+    display: flex;
+    align-items: flex-end;
+    background-color: var(--color-navy-deep);
+    color: var(--color-surface);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(220, 232, 245, 0.16);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-10);
-    align-items: center;
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
   }
 
-  @media (min-width: 1024px) {
-    .hero-grid {
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: var(--space-12);
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-out);
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+
+  .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      105deg,
+      rgba(14, 28, 52, 0.92) 0%,
+      rgba(20, 39, 70, 0.78) 48%,
+      rgba(20, 39, 70, 0.45) 100%
+    );
+  }
+
+  @media (max-width: 767px) {
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 28, 52, 0.72) 0%,
+        rgba(14, 28, 52, 0.88) 55%,
+        rgba(14, 28, 52, 0.95) 100%
+      );
     }
   }
 
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-block: var(--space-16) var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .hero-inner {
+      padding-block: var(--space-20) var(--space-10);
+    }
+  }
+
+  .hero-copy {
+    max-width: 660px;
+  }
+
   .hero-kicker {
-    color: var(--color-steel);
+    display: inline-block;
+    color: var(--color-soft-blue);
     margin-bottom: var(--space-4);
   }
 
   .hero-title {
+    color: var(--color-surface);
     font-size: var(--text-4xl);
-    line-height: 1.12;
+    line-height: 1.1;
     max-width: 16ch;
   }
 
   .hero-desc {
     margin-top: var(--space-5);
     font-size: var(--text-lg);
-    color: var(--color-muted);
+    color: rgba(245, 247, 250, 0.88);
     max-width: 56ch;
     line-height: 1.7;
   }
@@ -103,80 +243,46 @@ const { totalDays = 16 } = Astro.props;
     gap: var(--space-3);
   }
 
-  .hero-ledger {
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-top: 3px solid var(--color-navy);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
+  .btn--ghost-light {
+    color: var(--color-surface);
+    border: 1px solid rgba(220, 232, 245, 0.44);
+    background-color: rgba(14, 28, 52, 0.35);
   }
 
-  .ledger-header {
+  .btn--ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-soft-blue);
+  }
+
+  .hero-bullets {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-navy);
+    justify-content: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
   }
 
-  .ledger-status {
-    background-color: var(--color-soft-blue);
-    color: var(--color-navy);
-    padding: 0.2rem 0.5rem;
-    border-radius: var(--radius-sm);
+  .hero-bullet {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: rgba(220, 232, 245, 0.38);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
   }
 
-  .ledger-rows {
-    margin: var(--space-4) 0 var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  .hero-bullet:hover {
+    background-color: rgba(220, 232, 245, 0.78);
   }
 
-  .ledger-row {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    font-size: var(--text-sm);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px dashed var(--color-border);
+  .hero-bullet.is-active {
+    background-color: var(--color-surface);
+    transform: scale(1.25);
   }
 
-  .ledger-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .ledger-row dt {
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-  }
-
-  .ledger-row dd {
-    margin: 0;
-    color: var(--color-navy);
-    font-weight: 600;
-    text-align: right;
-  }
-
-  .ledger-bar {
-    height: 6px;
-    background-color: var(--color-soft-blue);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .ledger-bar__fill {
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-navy);
-  }
-
-  .ledger-caption {
-    margin-top: var(--space-2);
-    color: var(--color-muted);
+  .hero :focus-visible {
+    outline-color: var(--color-soft-blue);
   }
 </style>

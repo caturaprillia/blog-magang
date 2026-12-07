@@ -4,43 +4,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JournalCard from '../../components/JournalCard.astro';
 import { journalCategories } from '../../content.config';
 
-const entries = (await getCollection('journal')).sort((a, b) => a.data.day - b.data.day);
-const totalDays = entries.length;
+const entries = (await getCollection('journal')).sort((a, b) => a.data.week - b.data.week);
+const publishedCount = entries.length;
 const usedCategories = journalCategories.filter((cat) =>
   entries.some((entry) => entry.data.category === cat)
 );
 ---
 
 <BaseLayout
-  title="Daily Journal"
-  description="Arsip lengkap 16 hari catatan magang (Day 01–Day 16) di Kumtura Digital Solutions."
+  title="Weekly Journal"
+  description="Arsip lengkap 19 minggu catatan magang (Minggu 1–19, 24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions."
 >
   <section class="journal-header">
     <div class="container">
       <div class="journal-header__top">
-        <div>
-          <span class="mono-label journal-header__eyebrow">Internship Archive</span>
-          <h1>Daily Journal</h1>
-          <p class="journal-header__lead">
-            Seluruh catatan aktivitas harian selama 16 hari di Kumtura Digital Solutions. Gunakan filter kategori untuk menelusuri topik pembelajaran tertentu.
-          </p>
-        </div>
-
-        <div class="progress-box" aria-label={`Progress dokumentasi ${totalDays} dari 16 hari`}>
-          <div class="progress-box__row">
-            <span class="mono-label">Progress</span>
-            <span class="mono-label progress-box__count">{totalDays} / 16 Days</span>
-          </div>
-          <div class="progress-box__track" aria-hidden="true">
-            <div class="progress-box__fill" style={`width: ${Math.min(100, Math.round((totalDays / 16) * 100))}%`}></div>
-          </div>
-          <span class="progress-box__note">Day 01 hingga Day 16 lengkap</span>
-        </div>
+        <span class="mono-label journal-header__eyebrow">Internship Archive · 24 Agt – 31 Des 2026</span>
+        <h1>Weekly Journal</h1>
+        <p class="journal-header__lead">
+          Dokumentasi mingguan perjalanan magang selama 19 minggu di Kumtura Digital Solutions. Gunakan filter kategori untuk menelusuri catatan berdasarkan topik.
+        </p>
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter artikel berdasarkan kategori">
         <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
-          Semua ({totalDays})
+          Semua ({publishedCount})
         </button>
         {usedCategories.map((cat) => {
           const count = entries.filter((e) => e.data.category === cat).length;
@@ -57,7 +44,7 @@ const usedCategories = journalCategories.filter((cat) =>
   <section class="journal-list-section">
     <div class="container">
       <p class="filter-status mono-label" data-filter-status aria-live="polite">
-        Menampilkan {totalDays} artikel harian
+        Menampilkan {publishedCount} artikel mingguan
       </p>
 
       <div class="journal-grid" data-journal-grid>
@@ -88,13 +75,14 @@ const usedCategories = journalCategories.filter((cat) =>
       cards.forEach((card) => {
         const match = selected === 'all' || card.dataset.category === selected;
         card.hidden = !match;
+        card.style.display = match ? '' : 'none';
         if (match) visibleCount += 1;
       });
 
       if (statusEl) {
         statusEl.textContent =
           selected === 'all'
-            ? `Menampilkan ${visibleCount} artikel harian`
+            ? `Menampilkan ${visibleCount} artikel mingguan`
             : `Menampilkan ${visibleCount} artikel pada kategori ${selected}`;
       }
     });
@@ -109,16 +97,7 @@ const usedCategories = journalCategories.filter((cat) =>
   }
 
   .journal-header__top {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    align-items: end;
-  }
-
-  @media (min-width: 1024px) {
-    .journal-header__top {
-      grid-template-columns: 1.35fr 0.65fr;
-    }
+    max-width: 64ch;
   }
 
   .journal-header__eyebrow {
@@ -136,44 +115,6 @@ const usedCategories = journalCategories.filter((cat) =>
     font-size: var(--text-lg);
     color: var(--color-muted);
     max-width: 60ch;
-  }
-
-  .progress-box {
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
-  }
-
-  .progress-box__row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-2);
-    color: var(--color-navy);
-  }
-
-  .progress-box__count {
-    font-weight: 500;
-  }
-
-  .progress-box__track {
-    height: 8px;
-    background-color: var(--color-soft-blue);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .progress-box__fill {
-    height: 100%;
-    background-color: var(--color-navy);
-  }
-
-  .progress-box__note {
-    display: block;
-    margin-top: var(--space-2);
-    font-size: var(--text-xs);
-    color: var(--color-muted);
   }
 
   .filter-bar {
