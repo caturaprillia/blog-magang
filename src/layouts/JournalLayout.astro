@@ -1,0 +1,343 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowLeft, ArrowRight, Calendar, Wrench } from 'lucide-astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  entry: CollectionEntry<'journal'>;
+  prevEntry?: CollectionEntry<'journal'> | null;
+  nextEntry?: CollectionEntry<'journal'> | null;
+}
+
+const { entry, prevEntry = null, nextEntry = null } = Astro.props;
+const { title, description, day, date, category, thumbnail, thumbnailAlt, tags, tools } = entry.data;
+const dayCode = `DAY ${String(day).padStart(2, '0')}`;
+---
+
+<BaseLayout
+  title={`${dayCode}: ${title}`}
+  description={description}
+  ogImage={thumbnail}
+  type="article"
+>
+  <article class="journal-article">
+    <header class="article-header">
+      <div class="container article-header__inner">
+        <a href="/journal" class="back-link">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Back to Journal</span>
+        </a>
+
+        <div class="article-meta-row">
+          <span class="article-day mono-label">{dayCode} / 16</span>
+          <span class="tag">{category}</span>
+          <span class="article-date">
+            <Calendar size={14} aria-hidden="true" />
+            <time datetime={date}>{date}</time>
+          </span>
+        </div>
+
+        <h1 class="article-title">{title}</h1>
+        <p class="article-lead">{description}</p>
+
+        <div class="article-tools" aria-label="Tools and technologies used">
+          <span class="article-tools__label mono-label">
+            <Wrench size={13} aria-hidden="true" />
+            Stack &amp; Tools
+          </span>
+          <ul class="article-tools__list">
+            {tools.map((tool) => (
+              <li class="tag tag--outline">{tool}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-body-wrap">
+      <figure class="article-cover">
+        <img src={thumbnail} alt={thumbnailAlt} width="960" height="540" loading="eager" />
+        <figcaption>{dayCode} — {thumbnailAlt}</figcaption>
+      </figure>
+
+      <div class="prose article-content">
+        <slot />
+      </div>
+
+      {tags.length > 0 && (
+        <div class="article-tags" aria-label="Article tags">
+          <span class="mono-label article-tags__label">Topik:</span>
+          <ul class="article-tags__list">
+            {tags.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <nav class="article-pager" aria-label="Navigasi artikel harian">
+        {prevEntry ? (
+          <a href={`/journal/${prevEntry.id}`} class="pager-card pager-card--prev">
+            <span class="pager-card__dir mono-label">
+              <ArrowLeft size={14} aria-hidden="true" />
+              Previous Day — Day {String(prevEntry.data.day).padStart(2, '0')}
+            </span>
+            <span class="pager-card__title">{prevEntry.data.title}</span>
+          </a>
+        ) : (
+          <div class="pager-card pager-card--empty" aria-hidden="true"></div>
+        )}
+
+        {nextEntry ? (
+          <a href={`/journal/${nextEntry.id}`} class="pager-card pager-card--next">
+            <span class="pager-card__dir mono-label">
+              Next Day — Day {String(nextEntry.data.day).padStart(2, '0')}
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+            <span class="pager-card__title">{nextEntry.data.title}</span>
+          </a>
+        ) : (
+          <a href="/reflection" class="pager-card pager-card--next">
+            <span class="pager-card__dir mono-label">
+              Lanjut ke Refleksi
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+            <span class="pager-card__title">Baca Reflection Internship 16 Hari</span>
+          </a>
+        )}
+      </nav>
+
+      <div class="article-bottom-action">
+        <a href="/journal" class="btn btn--outline">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Kembali ke Daftar Daily Journal</span>
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .journal-article {
+    padding-bottom: var(--space-20);
+  }
+
+  .article-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-10) var(--space-12);
+  }
+
+  .article-header__inner {
+    max-width: 860px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-steel);
+    margin-bottom: var(--space-6);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .back-link:hover {
+    color: var(--color-navy);
+  }
+
+  .article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .article-day {
+    color: var(--color-surface);
+    background-color: var(--color-navy);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+
+  .article-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .article-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .article-lead {
+    font-size: var(--text-lg);
+    color: var(--color-muted);
+    max-width: 66ch;
+    margin-bottom: var(--space-6);
+  }
+
+  .article-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-tools__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-muted);
+  }
+
+  .article-tools__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .article-body-wrap {
+    max-width: 860px;
+    padding-top: var(--space-10);
+  }
+
+  .article-cover {
+    margin: 0 0 var(--space-10) 0;
+  }
+
+  .article-cover img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .article-cover figcaption {
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .article-content {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .article-content {
+      padding: var(--space-10) var(--space-12);
+    }
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-tags__label {
+    color: var(--color-muted);
+  }
+
+  .article-tags__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .article-pager {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .article-pager {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .pager-card:hover {
+    border-color: var(--color-navy);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .pager-card--next {
+    text-align: left;
+  }
+
+  @media (min-width: 768px) {
+    .pager-card--next {
+      text-align: right;
+      align-items: flex-end;
+    }
+  }
+
+  .pager-card--empty {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .pager-card--empty {
+      display: block;
+      visibility: hidden;
+    }
+  }
+
+  .pager-card__dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-steel);
+  }
+
+  .pager-card__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-navy);
+    font-size: var(--text-base);
+  }
+
+  .article-bottom-action {
+    margin-top: var(--space-8);
+    display: flex;
+    justify-content: center;
+  }
+</style>

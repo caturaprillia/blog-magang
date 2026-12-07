@@ -1,0 +1,143 @@
+---
+interface Props {
+  completedDays?: number;
+  totalDays?: number;
+}
+
+const { completedDays = 16, totalDays = 16 } = Astro.props;
+const percentage = Math.round((completedDays / totalDays) * 100);
+
+const overviewItems = [
+  {
+    label: 'Organisasi',
+    value: 'Kumtura Digital Solutions',
+    note: 'Divisi Pengembangan Web & Kualitas Sistem',
+  },
+  {
+    label: 'Durasi Internship',
+    value: `${totalDays} Hari`,
+    note: 'Dokumentasi berurutan Day 01 hingga Day 16',
+  },
+  {
+    label: 'Area Pembelajaran',
+    value: 'Full-Stack, SEO & QA',
+    note: 'Frontend, Backend, API, Optimasi, dan Testing',
+  },
+  {
+    label: 'Progress Dokumentasi',
+    value: `${completedDays} / ${totalDays} Selesai`,
+    note: `${percentage}% catatan harian terbit`,
+  },
+];
+---
+
+<section class="overview-band" aria-labelledby="overview-heading">
+  <div class="container">
+    <h2 id="overview-heading" class="sr-only">Ringkasan Internship</h2>
+    <div class="overview-grid">
+      {overviewItems.map((item) => (
+        <div class="overview-cell">
+          <span class="overview-cell__label mono-label">{item.label}</span>
+          <p class="overview-cell__value">{item.value}</p>
+          <p class="overview-cell__note">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .overview-band {
+    padding-block: var(--space-12);
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .overview-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .overview-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .overview-cell {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .overview-cell:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 768px) {
+    .overview-cell {
+      border-right: 1px solid var(--color-border);
+    }
+
+    .overview-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .overview-cell:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .overview-cell {
+      border-bottom: none;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .overview-cell:nth-child(2n) {
+      border-right: 1px solid var(--color-border);
+    }
+
+    .overview-cell:last-child {
+      border-right: none;
+    }
+  }
+
+  .overview-cell__label {
+    display: block;
+    color: var(--color-steel);
+    margin-bottom: var(--space-2);
+  }
+
+  .overview-cell__value {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: var(--space-1);
+  }
+
+  .overview-cell__note {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

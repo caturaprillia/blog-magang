@@ -1,0 +1,288 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProgressOverview from '../components/ProgressOverview.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import JournalCard from '../components/JournalCard.astro';
+
+const allEntries = (await getCollection('journal')).sort((a, b) => a.data.day - b.data.day);
+const featuredEntries = allEntries.filter((entry) => entry.data.featured).slice(0, 3);
+const displayEntries = featuredEntries.length === 3 ? featuredEntries : allEntries.slice(0, 3);
+
+const learningPillars = [
+  {
+    index: '01',
+    area: 'Web Development',
+    summary:
+      'Membangun struktur halaman statis dan dinamis, menata komponen modular, serta menghubungkan frontend dengan layanan backend dan REST API.',
+    days: 'Day 03 – Day 08',
+  },
+  {
+    index: '02',
+    area: 'SEO & Optimasi',
+    summary:
+      'Menerapkan semantic HTML, hierarki heading, metadata Open Graph, sitemap.xml, robots.txt, serta optimasi aset agar waktu muat tetap ringan.',
+    days: 'Day 09 – Day 10',
+  },
+  {
+    index: '03',
+    area: 'System Testing',
+    summary:
+      'Menyusun checklist pengujian fungsional, menguji responsivitas lintas breakpoint, melakukan debugging error, dan memvalidasi hasil revisi.',
+    days: 'Day 11 – Day 15',
+  },
+  {
+    index: '04',
+    area: 'Professional Skills',
+    summary:
+      'Membiasakan alur kerja tim menggunakan Git, komunikasi teknis dengan mentor, pencatatan progres harian, dan evaluasi hasil kerja secara objektif.',
+    days: 'Day 01 – Day 16',
+  },
+];
+---
+
+<BaseLayout
+  title="INTERN.LOG"
+  description="INTERN.LOG — Personal internship journal yang mendokumentasikan 16 hari kegiatan magang di Kumtura Digital Solutions."
+>
+  <Hero totalDays={allEntries.length || 16} />
+
+  <ProgressOverview completedDays={allEntries.length || 16} totalDays={16} />
+
+  <section class="section-block" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header-row">
+        <SectionTitle
+          eyebrow="Featured Journal"
+          title="Catatan Pilihan dari 16 Hari Magang"
+          description="Beberapa titik penting selama kegiatan di Kumtura Digital Solutions, mulai dari pengenalan proyek hingga pengujian sistem."
+        />
+        <a href="/journal" class="section-more">
+          <span>Lihat semua 16 hari</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="featured-grid">
+        {displayEntries.map((entry, idx) => (
+          <JournalCard entry={entry} variant={idx === 0 ? 'featured' : 'default'} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block section-block--surface" aria-labelledby="learning-heading">
+    <div class="container">
+      <div class="section-header-row">
+        <SectionTitle
+          eyebrow="Learning Overview"
+          title="Empat Area Pembelajaran Utama"
+          description="Rangkuman keterampilan teknis dan kebiasaan kerja yang dipelajari selama 16 hari magang."
+        />
+        <a href="/learning" class="section-more">
+          <span>Buka What I Learned</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+
+      <ol class="pillars-list">
+        {learningPillars.map((pillar) => (
+          <li class="pillar-item">
+            <span class="pillar-item__index mono-label">{pillar.index}</span>
+            <div class="pillar-item__body">
+              <div class="pillar-item__head">
+                <h3>{pillar.area}</h3>
+                <span class="tag tag--outline">{pillar.days}</span>
+              </div>
+              <p>{pillar.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="closing-section" aria-labelledby="closing-heading">
+    <div class="container">
+      <div class="closing-card">
+        <div>
+          <span class="closing-kicker mono-label">A Digital Record of Learning</span>
+          <h2 id="closing-heading">Ikuti dokumentasi lengkap dari Day 01 hingga Day 16.</h2>
+          <p>
+            Setiap catatan memuat aktivitas harian, proses pengembangan, tools yang digunakan, kendala di lapangan, serta pelajaran yang diperoleh.
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a href="/journal" class="btn btn--light">
+            <span>Buka Daily Journal</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/reflection" class="btn btn--ghost-light">Baca Reflection</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-block {
+    padding-block: var(--space-16);
+  }
+
+  .section-block--surface {
+    background-color: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .section-header-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .section-header-row {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .section-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+    white-space: nowrap;
+  }
+
+  .section-more:hover {
+    color: var(--color-steel);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .featured-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .pillars-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .pillars-list {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--space-10);
+    }
+  }
+
+  .pillar-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pillar-item__index {
+    color: var(--color-steel);
+    padding-top: 0.25rem;
+  }
+
+  .pillar-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .pillar-item__head h3 {
+    font-size: var(--text-lg);
+  }
+
+  .pillar-item__body p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+
+  .closing-section {
+    padding-top: var(--space-16);
+  }
+
+  .closing-card {
+    background-color: var(--color-navy);
+    color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .closing-card {
+      padding: var(--space-12);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .closing-kicker {
+    display: inline-block;
+    color: var(--color-soft-blue);
+    margin-bottom: var(--space-2);
+  }
+
+  .closing-card h2 {
+    color: var(--color-surface);
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    max-width: 28ch;
+  }
+
+  .closing-card p {
+    margin-top: var(--space-3);
+    color: rgba(220, 232, 245, 0.85);
+    max-width: 54ch;
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+
+  .btn--ghost-light {
+    color: var(--color-surface);
+    border: 1px solid rgba(220, 232, 245, 0.36);
+  }
+
+  .btn--ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-soft-blue);
+  }
+</style>

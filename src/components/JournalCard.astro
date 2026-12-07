@@ -1,0 +1,179 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight } from 'lucide-astro';
+
+interface Props {
+  entry: CollectionEntry<'journal'>;
+  variant?: 'default' | 'featured';
+}
+
+const { entry, variant = 'default' } = Astro.props;
+const { title, description, day, date, category, thumbnail, thumbnailAlt } = entry.data;
+const dayLabel = `DAY ${String(day).padStart(2, '0')}`;
+---
+
+<article class:list={['journal-card', { 'journal-card--featured': variant === 'featured' }]} data-category={category}>
+  <a href={`/journal/${entry.id}`} class="journal-card__media">
+    <img
+      src={thumbnail}
+      alt={thumbnailAlt}
+      width="640"
+      height="360"
+      loading="lazy"
+    />
+    <span class="journal-card__day mono-label">{dayLabel}</span>
+  </a>
+
+  <div class="journal-card__body">
+    <div class="journal-card__meta">
+      <span class="tag">{category}</span>
+      <time class="journal-card__date mono-label" datetime={date}>{date}</time>
+    </div>
+
+    <h3 class="journal-card__title">
+      <a href={`/journal/${entry.id}`}>{title}</a>
+    </h3>
+
+    <p class="journal-card__desc">{description}</p>
+
+    <a href={`/journal/${entry.id}`} class="journal-card__cta">
+      <span>Read More</span>
+      <ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+  </div>
+</article>
+
+<style>
+  .journal-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .journal-card:hover {
+    border-color: var(--color-steel);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .journal-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--color-soft-blue-subtle);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .journal-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 340ms var(--ease-out);
+  }
+
+  .journal-card:hover .journal-card__media img {
+    transform: scale(1.02);
+  }
+
+  .journal-card__day {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    background-color: var(--color-navy);
+    color: var(--color-surface);
+    padding: 0.24rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+
+  .journal-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-5);
+  }
+
+  .journal-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .journal-card__date {
+    color: var(--color-muted);
+  }
+
+  .journal-card__title {
+    font-size: var(--text-lg);
+    line-height: 1.32;
+    margin-bottom: var(--space-2);
+  }
+
+  .journal-card__title a {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .journal-card__title a:hover {
+    color: var(--color-steel);
+  }
+
+  .journal-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.65;
+    margin-bottom: var(--space-5);
+    flex: 1;
+  }
+
+  .journal-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+    align-self: flex-start;
+  }
+
+  .journal-card__cta:hover {
+    color: var(--color-steel);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (min-width: 1024px) {
+    .journal-card--featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .journal-card--featured .journal-card__media {
+      aspect-ratio: auto;
+      height: 100%;
+      border-bottom: none;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .journal-card--featured .journal-card__body {
+      padding: var(--space-8);
+      justify-content: center;
+    }
+
+    .journal-card--featured .journal-card__title {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

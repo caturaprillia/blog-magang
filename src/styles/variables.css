@@ -1,0 +1,63 @@
+:root {
+  /* Brand Palette */
+  --color-navy: #142746;
+  --color-navy-deep: #0E1C34;
+  --color-steel: #243F65;
+  --color-soft-blue: #DCE8F5;
+  --color-soft-blue-subtle: #EDF4FB;
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-text: #334155;
+  --color-text-strong: #142746;
+  --color-muted: #526277;
+  --color-border: #D9E2EC;
+  --color-border-strong: #BCC9D9;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: clamp(2.125rem, 4vw, 3.125rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii — deliberate, restrained scale */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Elevation — reserved for meaningful lift */
+  --shadow-hover: 0 10px 24px -8px rgba(20, 39, 70, 0.12);
+  --shadow-nav: 0 4px 16px rgba(14, 28, 52, 0.14);
+
+  /* Layout */
+  --container-max: 1120px;
+  --prose-max: 740px;
+  --nav-height: 70px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}

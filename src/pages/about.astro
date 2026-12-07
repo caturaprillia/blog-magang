@@ -1,0 +1,333 @@
+---
+import { ArrowRight, BookOpen, Building2, GraduationCap, Target } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+
+const techFocus = [
+  {
+    name: 'Frontend & Static Web Architecture',
+    detail: 'Membangun antarmuka semantik, responsif, dan cepat menggunakan HTML5, CSS3, JavaScript, serta Astro SSG.',
+  },
+  {
+    name: 'Backend & API Integration',
+    detail: 'Memahami struktur endpoint REST, validasi payload, pengelolaan error HTTP, serta konsumsi API di sisi klien.',
+  },
+  {
+    name: 'Technical SEO & Web Performance',
+    detail: 'Menyusun metadata, Open Graph, struktur heading, sitemap, robots.txt, serta menjaga efisiensi ukuran aset.',
+  },
+  {
+    name: 'Quality Assurance & System Testing',
+    detail: 'Menjalankan pengujian fungsional, pengujian lintas perangkat, debugging sistematis, dan pencatatan bug.',
+  },
+];
+
+const goals = [
+  'Memahami alur kerja pengembangan web di lingkungan agensi digital secara langsung.',
+  'Menerapkan materi perkuliahan pada pengerjaan proyek nyata dengan standar kualitas produksi.',
+  'Melatih kedisiplinan dokumentasi teknis melalui pencatatan progres harian selama 16 hari.',
+  'Meningkatkan kemampuan kolaborasi, komunikasi teknis, dan penerimaan umpan balik dari mentor.',
+];
+---
+
+<BaseLayout
+  title="About Me"
+  description="Profil pemilik website INTERN.LOG, latar belakang akademik, tujuan magang di Kumtura Digital Solutions, dan fokus pengembangan teknologi."
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="mono-label page-banner__eyebrow">Profile &amp; Background</span>
+      <h1>About Me</h1>
+      <p class="page-banner__lead">
+        Mengenal latar belakang penulis, tujuan mengikuti program internship di Kumtura Digital Solutions, serta bidang teknologi yang sedang didalami.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <aside class="profile-card">
+        <div class="profile-photo">
+          <img
+            src="/images/profile/avatar.svg"
+            alt="Ilustrasi profil penulis INTERN.LOG"
+            width="360"
+            height="360"
+          />
+        </div>
+        <div class="profile-card__body">
+          <h2 class="profile-name">Catur Aprilia</h2>
+          <p class="profile-role mono-label">Web Development Intern</p>
+
+          <dl class="profile-meta">
+            <div>
+              <dt>
+                <GraduationCap size={15} aria-hidden="true" />
+                <span>Universitas</span>
+              </dt>
+              <dd>Universitas Teknologi Digital Indonesia</dd>
+            </div>
+            <div>
+              <dt>
+                <BookOpen size={15} aria-hidden="true" />
+                <span>Program Studi</span>
+              </dt>
+              <dd>S1 Informatika</dd>
+            </div>
+            <div>
+              <dt>
+                <Building2 size={15} aria-hidden="true" />
+                <span>Lokasi Magang</span>
+              </dt>
+              <dd>Kumtura Digital Solutions</dd>
+            </div>
+            <div>
+              <dt>
+                <Target size={15} aria-hidden="true" />
+                <span>Periode</span>
+              </dt>
+              <dd>16 Hari · Desember 2026</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+
+      <div class="about-content">
+        <section class="content-card">
+          <SectionTitle
+            eyebrow="Biografi Singkat"
+            title="Menghubungkan Teori Kampus dengan Praktik Industri"
+          />
+          <div class="bio-text">
+            <p>
+              Saya adalah mahasiswa Program Studi Informatika yang memiliki minat kuat pada pengembangan web, arsitektur antarmuka yang bersih, serta pengelolaan kualitas perangkat lunak. Melalui website <strong>INTERN.LOG</strong>, saya mendokumentasikan seluruh proses belajar selama 16 hari menjalani internship di <strong>Kumtura Digital Solutions</strong>.
+            </p>
+            <p>
+              Bagi saya, menulis dokumentasi harian bukan sekadar memenuhi laporan akademik, melainkan cara untuk memeriksa ulang apa yang benar-benar dipahami, mencatat solusi dari kendala teknis yang ditemui, dan membangun portofolio kerja yang transparan bagi dosen pembimbing maupun mentor.
+            </p>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <SectionTitle
+            eyebrow="Latar Belakang & Tujuan"
+            title="Target yang Ingin Dicapai Selama Internship"
+          />
+          <ul class="goals-list">
+            {goals.map((goal) => (
+              <li>{goal}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="content-card">
+          <SectionTitle
+            eyebrow="Bidang Teknologi"
+            title="Area yang Sedang Dikembangkan"
+          />
+          <div class="focus-grid">
+            {techFocus.map((item) => (
+              <div class="focus-item">
+                <h3>{item.name}</h3>
+                <p>{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div class="about-cta">
+          <a href="/journal" class="btn btn--primary">
+            <span>Baca Catatan Harian</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/learning" class="btn btn--outline">Lihat Rangkuman Pembelajaran</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-banner {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-12) var(--space-10);
+  }
+
+  .page-banner__eyebrow {
+    display: inline-block;
+    color: var(--color-steel);
+    margin-bottom: var(--space-2);
+  }
+
+  .page-banner h1 {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+  }
+
+  .page-banner__lead {
+    margin-top: var(--space-3);
+    font-size: var(--text-lg);
+    color: var(--color-muted);
+    max-width: 62ch;
+  }
+
+  .about-section {
+    padding-block: var(--space-12);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 320px 1fr;
+    }
+  }
+
+  .profile-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .profile-card {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-6));
+    }
+  }
+
+  .profile-photo {
+    background-color: var(--color-soft-blue-subtle);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-6);
+    display: flex;
+    justify-content: center;
+  }
+
+  .profile-photo img {
+    width: 180px;
+    height: 180px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .profile-card__body {
+    padding: var(--space-6);
+  }
+
+  .profile-name {
+    font-size: var(--text-2xl);
+  }
+
+  .profile-role {
+    margin-top: var(--space-1);
+    color: var(--color-steel);
+  }
+
+  .profile-meta {
+    margin: var(--space-6) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .profile-meta dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .profile-meta dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .content-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .content-card {
+      padding: var(--space-8);
+    }
+  }
+
+  .bio-text {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .goals-list {
+    margin-top: var(--space-5);
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--color-text);
+  }
+
+  .focus-grid {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .focus-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .focus-item {
+    padding: var(--space-5);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .focus-item h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+
+  .focus-item p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    line-height: 1.65;
+  }
+
+  .about-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+</style>
