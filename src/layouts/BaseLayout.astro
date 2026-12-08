@@ -17,7 +17,7 @@ const {
   type = 'website',
 } = Astro.props;
 
-const siteName = 'INTERN.LOG';
+const siteName = 'catur@kumtura';
 const fullTitle = title === siteName ? `${siteName} — 19 Weeks of Learning & Growing` : `${title} | ${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://intern-log.vercel.app').toString();
 const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://intern-log.vercel.app').toString();
@@ -29,8 +29,8 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? 'https://intern-log.vercel.app
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="author" content="INTERN.LOG — Kumtura Digital Solutions Internship" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content="catur@kumtura — Kumtura Digital Solutions Internship" />
+    <link rel="icon" type="image/svg+xml" href="/logo-mark.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph -->

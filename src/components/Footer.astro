@@ -1,4 +1,6 @@
 ---
+import Brand from './Brand.astro';
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Me' },
@@ -12,10 +14,10 @@ const links = [
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="/" class="footer-logo">INTERN.LOG</a>
+        <Brand />
         <p class="footer-tagline">19 Weeks of Learning &amp; Growing</p>
         <p class="footer-desc">
-          Dokumentasi mingguan kegiatan internship selama 19 minggu (24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions — catatan pembelajaran web, WordPress, SEO, Google Ads, system testing, dan pengembangan fullstack.
+          Dokumentasi mingguan kegiatan internship selama 19 minggu (24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions
         </p>
       </div>
 
@@ -32,8 +34,7 @@ const links = [
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026 INTERN.LOG. Personal Internship Documentation — Kumtura Digital Solutions.</p>
-      <p class="mono-label footer-meta">Built with Astro · Static SSG</p>
+      <p>&copy; 2026 catur@kumtura - Made with 🩵 by Caturapr</p>
     </div>
   </div>
 </footer>
@@ -61,20 +62,11 @@ const links = [
     }
   }
 
-  .footer-logo {
-    display: inline-block;
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--color-surface);
-  }
-
   .footer-tagline {
-    margin-top: var(--space-1);
+    margin-top: var(--space-3);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--color-soft-blue);
+    color: var(--color-accent);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -89,7 +81,7 @@ const links = [
 
   .footer-nav__heading {
     display: block;
-    color: var(--color-soft-blue);
+    color: var(--color-accent);
     margin-bottom: var(--space-3);
   }
 

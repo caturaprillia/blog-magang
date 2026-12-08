@@ -8,7 +8,7 @@ status: "published"
 thumbnail: "/images/journal/week-11.1.jpeg"
 thumbnailAlt: "Ringkasan visual Minggu 11 — Integrasi Google Drive, Penyesuaian Alur Order, dan Konten Desain Pikago"
 tags: ["google-drive", "guest-media", "pikago", "desain-konten"]
-tools: ["Golang", "Google Drive API", "Instagram Carousel", "Data Entry"]
+tools: ["Golang", "Google Drive API", "Canva", "Data Entry"]
 featured: false
 ---
 

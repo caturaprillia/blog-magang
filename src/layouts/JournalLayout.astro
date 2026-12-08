@@ -1,6 +1,17 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import type { CollectionEntry } from 'astro:content';
-import { ArrowLeft, ArrowRight, Calendar, Wrench } from 'lucide-astro';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Wrench,
+  X,
+} from 'lucide-astro';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -10,8 +21,70 @@ interface Props {
 }
 
 const { entry, prevEntry = null, nextEntry = null } = Astro.props;
-const { title, description, week, dateRange, category, status, thumbnail, thumbnailAlt, tags, tools } = entry.data;
+const {
+  title,
+  description,
+  week,
+  dateRange,
+  category,
+  status,
+  thumbnail,
+  thumbnailAlt,
+  gallery: frontmatterGallery,
+  tags,
+  tools,
+} = entry.data;
 const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
+
+interface PhotoItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const coverPhoto: PhotoItem = {
+  src: thumbnail,
+  alt: thumbnailAlt,
+  caption: `${weekCode} — ${dateRange}`,
+};
+
+let extraPhotos: PhotoItem[] = [];
+
+if (frontmatterGallery && frontmatterGallery.length > 0) {
+  extraPhotos = frontmatterGallery
+    .filter((item) => item.src !== thumbnail)
+    .map((item, idx) => ({
+      src: item.src,
+      alt: item.caption ?? `Dokumentasi ${weekCode} — foto ${idx + 2}`,
+      caption: item.caption ?? `${weekCode} — Dokumentasi ${idx + 2}`,
+    }));
+} else {
+  const journalImgDir = path.resolve(process.cwd(), 'public/images/journal');
+  if (fs.existsSync(journalImgDir)) {
+    const pattern = new RegExp(`^week-0?${week}(?:\\.\\d+)?\\.(?:png|jpe?g|webp|avif)$`, 'i');
+    const matchedFiles = fs
+      .readdirSync(journalImgDir)
+      .filter((file) => pattern.test(file))
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+
+    extraPhotos = matchedFiles
+      .map((file) => `/images/journal/${encodeURIComponent(file)}`)
+      .filter((src) => decodeURIComponent(src) !== decodeURIComponent(thumbnail))
+      .map((src, idx) => ({
+        src,
+        alt: `Dokumentasi kegiatan ${weekCode} — ${title} (foto ${idx + 2})`,
+        caption: `${weekCode} — Dokumentasi ${idx + 2}`,
+      }));
+  }
+}
+
+const allPhotos: PhotoItem[] = [coverPhoto, ...extraPhotos];
+const galleryCountClass =
+  extraPhotos.length === 1
+    ? 'gallery-grid--single'
+    : extraPhotos.length === 2
+      ? 'gallery-grid--double'
+      : 'gallery-grid--multi';
 ---
 
 <BaseLayout
@@ -57,13 +130,64 @@ const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
 
     <div class="container article-body-wrap">
       <figure class="article-cover">
-        <img src={thumbnail} alt={thumbnailAlt} width="960" height="540" loading="eager" />
-        <figcaption>{weekCode} — {dateRange}</figcaption>
+        <button
+          type="button"
+          class="photo-trigger"
+          data-lightbox-open="0"
+          aria-label={`Perbesar foto cover ${weekCode}`}
+        >
+          <img src={coverPhoto.src} alt={coverPhoto.alt} width="960" height="540" loading="eager" />
+          <span class="photo-zoom-hint mono-label" aria-hidden="true">
+            <Maximize2 size={13} />
+            <span>Perbesar</span>
+          </span>
+        </button>
+        <figcaption>{coverPhoto.caption}</figcaption>
       </figure>
 
       <div class="prose article-content">
         <slot />
       </div>
+
+      {extraPhotos.length > 0 && (
+        <section class="article-gallery" aria-labelledby="gallery-heading">
+          <div class="article-gallery__head">
+            <div>
+              <span class="mono-label article-gallery__eyebrow">Dokumentasi Minggu Ini</span>
+              <h2 id="gallery-heading">Lampiran Foto &amp; Screenshot</h2>
+            </div>
+            <span class="mono-label article-gallery__count">
+              {allPhotos.length} Foto · Klik untuk perbesar
+            </span>
+          </div>
+
+          <div class:list={['gallery-grid', galleryCountClass]}>
+            {extraPhotos.map((photo, idx) => (
+              <figure class="gallery-item">
+                <button
+                  type="button"
+                  class="photo-trigger gallery-trigger"
+                  data-lightbox-open={String(idx + 1)}
+                  aria-label={`Perbesar ${photo.caption}`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                  />
+                  <span class="photo-zoom-hint mono-label" aria-hidden="true">
+                    <Maximize2 size={13} />
+                    <span>Perbesar</span>
+                  </span>
+                </button>
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {tags.length > 0 && (
         <div class="article-tags" aria-label="Article tags">
@@ -109,14 +233,141 @@ const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
       </nav>
 
       <div class="article-bottom-action">
-        <a href="/journal" class="btn btn--outline">
+        <a href="/journal" class="btn btn--accent">
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Kembali ke Daftar Weekly Journal</span>
         </a>
       </div>
     </div>
   </article>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="journal-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau foto dokumentasi"
+    data-photos={JSON.stringify(allPhotos)}
+    hidden
+  >
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+
+    <div class="lightbox__shell">
+      <button
+        type="button"
+        class="lightbox__close"
+        data-lightbox-close
+        aria-label="Tutup pratinjau foto"
+      >
+        <X size={20} aria-hidden="true" />
+      </button>
+
+      {allPhotos.length > 1 && (
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          data-lightbox-prev
+          aria-label="Foto sebelumnya"
+        >
+          <ChevronLeft size={22} aria-hidden="true" />
+        </button>
+      )}
+
+      <figure class="lightbox__figure">
+        <img src={allPhotos[0].src} alt={allPhotos[0].alt} data-lightbox-img />
+        <figcaption class="lightbox__bar">
+          <span data-lightbox-caption>{allPhotos[0].caption}</span>
+          {allPhotos.length > 1 && (
+            <span class="mono-label lightbox__counter" data-lightbox-counter>
+              1 / {allPhotos.length}
+            </span>
+          )}
+        </figcaption>
+      </figure>
+
+      {allPhotos.length > 1 && (
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          data-lightbox-next
+          aria-label="Foto berikutnya"
+        >
+          <ChevronRight size={22} aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  </div>
 </BaseLayout>
+
+<script>
+  interface LightboxPhoto {
+    src: string;
+    alt: string;
+    caption: string;
+  }
+
+  const lightbox = document.getElementById('journal-lightbox');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]'));
+
+  if (lightbox && triggers.length > 0) {
+    const photos: LightboxPhoto[] = JSON.parse(lightbox.dataset.photos || '[]');
+    const imgEl = lightbox.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const captionEl = lightbox.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const counterEl = lightbox.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const prevBtn = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextBtn = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    const closeBtns = Array.from(lightbox.querySelectorAll<HTMLElement>('[data-lightbox-close]'));
+    const primaryCloseBtn = lightbox.querySelector<HTMLButtonElement>('.lightbox__close');
+
+    let currentIndex = 0;
+    let lastTrigger: HTMLButtonElement | null = null;
+
+    const renderPhoto = (index: number) => {
+      if (photos.length === 0) return;
+      currentIndex = (index + photos.length) % photos.length;
+      const item = photos[currentIndex];
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+      }
+      if (captionEl) captionEl.textContent = item.caption;
+      if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
+    };
+
+    const openLightbox = (index: number, trigger: HTMLButtonElement) => {
+      lastTrigger = trigger;
+      renderPhoto(index);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      primaryCloseBtn?.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      lastTrigger?.focus();
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.lightboxOpen ?? 0);
+        openLightbox(idx, btn);
+      });
+    });
+
+    closeBtns.forEach((el) => el.addEventListener('click', closeLightbox));
+    prevBtn?.addEventListener('click', () => renderPhoto(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => renderPhoto(currentIndex + 1));
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowLeft' && photos.length > 1) renderPhoto(currentIndex - 1);
+      else if (event.key === 'ArrowRight' && photos.length > 1) renderPhoto(currentIndex + 1);
+    });
+  }
+</script>
 
 <style>
   .journal-article {
@@ -219,11 +470,51 @@ const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
     margin: 0 0 var(--space-10) 0;
   }
 
-  .article-cover img {
+  .photo-trigger {
+    position: relative;
+    display: block;
     width: 100%;
+    padding: 0;
+    overflow: hidden;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
     background-color: var(--color-surface);
+    text-align: left;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .photo-trigger:hover {
+    border-color: var(--color-navy);
+  }
+
+  .photo-trigger img {
+    width: 100%;
+    display: block;
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .photo-trigger:hover img {
+    transform: scale(1.015);
+  }
+
+  .photo-zoom-hint {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(14, 28, 52, 0.84);
+    color: var(--color-surface);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .photo-trigger:hover .photo-zoom-hint,
+  .photo-trigger:focus-visible .photo-zoom-hint {
+    opacity: 1;
   }
 
   .article-cover figcaption {
@@ -244,6 +535,88 @@ const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
     .article-content {
       padding: var(--space-10) var(--space-12);
     }
+  }
+
+  /* Weekly Documentation Gallery */
+  .article-gallery {
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-gallery__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .article-gallery__head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .article-gallery__eyebrow {
+    display: block;
+    color: var(--color-accent-on-light);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .article-gallery__head h2 {
+    font-size: var(--text-xl);
+  }
+
+  .article-gallery__count {
+    color: var(--color-muted);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .gallery-grid--double,
+    .gallery-grid--multi {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .gallery-grid--multi {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery-item {
+    margin: 0;
+  }
+
+  .gallery-trigger {
+    border-radius: var(--radius-md);
+  }
+
+  .gallery-grid--single .gallery-trigger img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .gallery-grid--double .gallery-trigger img,
+  .gallery-grid--multi .gallery-trigger img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .gallery-item figcaption {
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
   }
 
   .article-tags {
@@ -340,5 +713,132 @@ const weekCode = `WEEK ${String(week).padStart(2, '0')}`;
     margin-top: var(--space-8);
     display: flex;
     justify-content: center;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(14, 28, 52, 0.92);
+  }
+
+  .lightbox__shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .lightbox__figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .lightbox__figure img {
+    max-width: min(90vw, 940px);
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    background-color: var(--color-navy-deep);
+    border: 1px solid rgba(220, 232, 245, 0.2);
+  }
+
+  .lightbox__bar {
+    width: 100%;
+    margin-top: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--color-soft-blue);
+    font-size: var(--text-sm);
+  }
+
+  .lightbox__counter {
+    color: rgba(220, 232, 245, 0.78);
+    white-space: nowrap;
+  }
+
+  .lightbox__close {
+    position: fixed;
+    top: var(--space-5);
+    right: var(--space-5);
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(220, 232, 245, 0.28);
+    color: var(--color-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .lightbox__close:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .lightbox__nav {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(220, 232, 245, 0.28);
+    color: var(--color-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .lightbox__nav:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  @media (max-width: 767px) {
+    .lightbox__nav {
+      position: fixed;
+      bottom: var(--space-5);
+      width: 42px;
+      height: 42px;
+    }
+
+    .lightbox__nav--prev {
+      left: var(--space-5);
+    }
+
+    .lightbox__nav--next {
+      right: var(--space-5);
+    }
+
+    .lightbox__bar {
+      padding-bottom: var(--space-12);
+    }
   }
 </style>

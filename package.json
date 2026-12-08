@@ -1,8 +1,8 @@
 {
-  "name": "intern-log",
+  "name": "catur-kumtura",
   "type": "module",
   "version": "1.0.0",
-  "description": "INTERN.LOG — 16 Days of Learning & Growing. Personal internship journal at Kumtura Digital Solutions.",
+  "description": "catur@kumtura — 19 Weeks of Learning & Growing. Personal internship journal at Kumtura Digital Solutions.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

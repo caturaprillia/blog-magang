@@ -1,17 +1,22 @@
 :root {
-  /* Brand Palette */
-  --color-navy: #142746;
-  --color-navy-deep: #0E1C34;
-  --color-steel: #243F65;
-  --color-soft-blue: #DCE8F5;
-  --color-soft-blue-subtle: #EDF4FB;
-  --color-bg: #F5F7FA;
+  /* Brand Palette — derived directly from logo-mark.svg (#14213D, #FBBF24, #FFFFFF) */
+  --color-navy: #14213D;
+  --color-navy-deep: #0D172B;
+  --color-steel: #253659;
+  --color-accent: #FBBF24;
+  --color-accent-hover: #F59E0B;
+  --color-accent-on-light: #D97706;
+  --color-accent-text: #9A5B06;
+  --color-accent-soft: #FEF3C7;
+  --color-soft-blue: #E6ECF5;
+  --color-soft-blue-subtle: #F1F5FA;
+  --color-bg: #F6F7F9;
   --color-surface: #FFFFFF;
   --color-text: #334155;
-  --color-text-strong: #142746;
-  --color-muted: #526277;
-  --color-border: #D9E2EC;
-  --color-border-strong: #BCC9D9;
+  --color-text-strong: #14213D;
+  --color-muted: #556275;
+  --color-border: #DCE2EC;
+  --color-border-strong: #BFC9D9;
 
   /* Typography */
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -48,13 +53,13 @@
   --radius-lg: 12px;
 
   /* Elevation — reserved for meaningful lift */
-  --shadow-hover: 0 10px 24px -8px rgba(20, 39, 70, 0.12);
-  --shadow-nav: 0 4px 16px rgba(14, 28, 52, 0.14);
+  --shadow-hover: 0 10px 24px -8px rgba(20, 33, 61, 0.14);
+  --shadow-nav: 0 4px 16px rgba(13, 23, 43, 0.18);
 
   /* Layout */
   --container-max: 1120px;
   --prose-max: 740px;
-  --nav-height: 70px;
+  --nav-height: 72px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

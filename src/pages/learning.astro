@@ -72,7 +72,7 @@ const learningCategories = [
       'Membangun modul auth, packages, template, add-ons, dan order',
       'Iterasi penyesuaian handlers agar selaras dengan frontend',
     ],
-    tools: ['Golang', 'Database Migrations', 'REST API', 'Handlers'],
+    tools: ['Golang', 'Database Migrations', 'REST API', 'PostgreSQL', 'pgAdmin4'],
     relatedWeeks: [
       { slug: 'week-07', code: 'W7', title: 'Minggu 7 — Database & Setup Backend Golang' },
       { slug: 'week-08', code: 'W8', title: 'Minggu 8 — Modul Inti Backend Golang' },
@@ -106,7 +106,7 @@ const learningCategories = [
       'Integrasi dashboard admin dan fitur multibahasa (switch language)',
       'Debugging tampilan, revisi komponen, dan pembaruan favicon',
     ],
-    tools: ['Astro', 'Laravel 12', 'Dashboard Admin', 'GitHub'],
+    tools: ['Astro', 'Laravel 12', 'PostgreSQL', 'pgAdmin4', 'GitHub'],
     relatedWeeks: [
       { slug: 'week-06', code: 'W6', title: 'Minggu 6 — Fullstack Website Rental Motor Denpasar' },
       { slug: 'week-12', code: 'W12', title: 'Minggu 12 — Integrasi Dashboard Admin' },
@@ -250,7 +250,8 @@ const learningCategories = [
 
   .page-banner__eyebrow {
     display: inline-block;
-    color: var(--color-steel);
+    color: var(--color-accent-on-light);
+    font-weight: 600;
     margin-bottom: var(--space-2);
   }
 
@@ -317,8 +318,8 @@ const learningCategories = [
     width: 44px;
     height: 44px;
     border-radius: var(--radius-md);
-    background-color: var(--color-soft-blue-subtle);
-    border: 1px solid var(--color-soft-blue);
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
     color: var(--color-navy);
     display: inline-flex;
     align-items: center;
@@ -379,7 +380,7 @@ const learningCategories = [
     height: 18px;
     margin-top: 0.15rem;
     border-radius: 50%;
-    background-color: var(--color-soft-blue);
+    background-color: var(--color-accent-soft);
     color: var(--color-navy);
     display: inline-flex;
     align-items: center;

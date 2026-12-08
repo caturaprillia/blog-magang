@@ -40,8 +40,8 @@ const learningPillars = [
 ---
 
 <BaseLayout
-  title="INTERN.LOG"
-  description="INTERN.LOG — Personal internship journal yang mendokumentasikan 19 minggu perjalanan magang (24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions."
+  title="catur@kumtura"
+  description="catur@kumtura — Personal internship journal yang mendokumentasikan 19 minggu perjalanan magang (24 Agustus – 31 Desember 2026) di Kumtura Digital Solutions."
 >
   <Hero publishedWeeks={publishedEntries.length} totalWeeks={19} />
 
@@ -112,7 +112,7 @@ const learningPillars = [
           </p>
         </div>
         <div class="closing-actions">
-          <a href="/journal" class="btn btn--light">
+          <a href="/journal" class="btn btn--accent">
             <span>Buka Weekly Journal</span>
             <ArrowRight size={16} aria-hidden="true" />
           </a>
@@ -192,7 +192,8 @@ const learningPillars = [
 
   .learning-header__eyebrow {
     display: inline-block;
-    color: var(--color-steel);
+    color: var(--color-accent-on-light);
+    font-weight: 600;
     margin-bottom: var(--space-2);
   }
 
@@ -242,13 +243,13 @@ const learningPillars = [
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background-color: var(--color-navy);
-    color: var(--color-surface);
+    background-color: var(--color-accent);
+    color: var(--color-navy);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-bottom: var(--space-5);
-    box-shadow: 0 8px 20px rgba(20, 39, 70, 0.16);
+    box-shadow: 0 8px 20px rgba(20, 33, 61, 0.12);
   }
 
   .learning-step__title {
@@ -296,7 +297,7 @@ const learningPillars = [
 
   .closing-kicker {
     display: inline-block;
-    color: var(--color-soft-blue);
+    color: var(--color-accent);
     margin-bottom: var(--space-2);
   }
 

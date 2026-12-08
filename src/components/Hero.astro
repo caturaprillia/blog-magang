@@ -30,7 +30,7 @@ if (fs.existsSync(heroDir)) {
 const hasMultiple = heroImages.length > 1;
 ---
 
-<section class="hero" aria-label="Pengantar INTERN.LOG dan dokumentasi foto magang">
+<section class="hero" aria-label="Pengantar catur@kumtura dan dokumentasi foto magang">
   <div class="hero-slides" data-hero-slides aria-hidden="true">
     {heroImages.map((img, idx) => (
       <div class:list={['hero-slide', { 'is-active': idx === 0 }]} data-slide={idx}>
@@ -50,14 +50,14 @@ const hasMultiple = heroImages.length > 1;
   <div class="container hero-inner">
     <div class="hero-copy fade-in">
       <p class="hero-kicker mono-label">
-        Kumtura Digital Solutions · 24 Agt – 31 Des 2026 
+        Kumtura Digital Solutions · 24 Agt – 31 Des 2026
       </p>
       <h1 class="hero-title">19 Weeks of Learning, Building &amp; Growing.</h1>
       <p class="hero-desc">
-        INTERN.LOG mendokumentasikan perjalanan magang selama 19 minggu dalam format cerita mingguan—mulai dari pengenalan lingkungan kerja, SEO, WordPress, Google Ads, system testing, hingga pengembangan fullstack dengan Astro, Laravel 12, dan Golang.
+        catur@kumtura mendokumentasikan perjalanan magang selama 19 minggu di Kumtura Digital Solutions mulai dari pengenalan lingkungan kerja, SEO, WordPress, system testing, hingga pengembangan fullstack dengan Astro, Laravel 12, dan Golang.
       </p>
       <div class="hero-actions">
-        <a href="/journal" class="btn btn--light">
+        <a href="/journal" class="btn btn--accent">
           <span>Explore My Journal</span>
           <ArrowRight size={16} aria-hidden="true" />
         </a>
@@ -179,9 +179,9 @@ const hasMultiple = heroImages.length > 1;
     z-index: 1;
     background: linear-gradient(
       105deg,
-      rgba(14, 28, 52, 0.92) 0%,
-      rgba(20, 39, 70, 0.78) 48%,
-      rgba(20, 39, 70, 0.45) 100%
+      rgba(13, 23, 43, 0.92) 0%,
+      rgba(20, 33, 61, 0.78) 48%,
+      rgba(20, 33, 61, 0.45) 100%
     );
   }
 
@@ -189,9 +189,9 @@ const hasMultiple = heroImages.length > 1;
     .hero-scrim {
       background: linear-gradient(
         180deg,
-        rgba(14, 28, 52, 0.72) 0%,
-        rgba(14, 28, 52, 0.88) 55%,
-        rgba(14, 28, 52, 0.95) 100%
+        rgba(13, 23, 43, 0.72) 0%,
+        rgba(13, 23, 43, 0.88) 55%,
+        rgba(13, 23, 43, 0.95) 100%
       );
     }
   }
@@ -217,7 +217,7 @@ const hasMultiple = heroImages.length > 1;
 
   .hero-kicker {
     display: inline-block;
-    color: var(--color-soft-blue);
+    color: var(--color-accent);
     margin-bottom: var(--space-4);
   }
 
@@ -278,11 +278,11 @@ const hasMultiple = heroImages.length > 1;
   }
 
   .hero-bullet.is-active {
-    background-color: var(--color-surface);
+    background-color: var(--color-accent);
     transform: scale(1.25);
   }
 
   .hero :focus-visible {
-    outline-color: var(--color-soft-blue);
+    outline-color: var(--color-accent);
   }
 </style>

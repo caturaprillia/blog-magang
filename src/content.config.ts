@@ -22,6 +22,14 @@ const journal = defineCollection({
     status: z.enum(['published', 'upcoming']).default('published'),
     thumbnail: z.string(),
     thumbnailAlt: z.string(),
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          caption: z.string().optional(),
+        })
+      )
+      .optional(),
     tags: z.array(z.string()),
     tools: z.array(z.string()),
     featured: z.boolean().optional().default(false),

@@ -1,0 +1,54 @@
+---
+// Brand mark & wordmark for catur@kumtura
+---
+
+<a class="brand" href="/" aria-label="catur@kumtura, ke beranda">
+  <img class="brand-mark" src="/logo-mark.svg" alt="" width="40" height="40" />
+  <span class="brand-word">catur<i>@</i><span>kumtura</span></span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+  }
+
+  .brand-word {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-word i {
+    font-style: normal;
+    color: var(--color-accent);
+  }
+
+  .brand-word span {
+    font-weight: 500;
+    opacity: 0.78;
+  }
+
+  @media (max-width: 480px) {
+    .brand-word {
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>

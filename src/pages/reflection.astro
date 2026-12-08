@@ -1,7 +1,18 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-astro';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ClipboardCheck,
+  FileText,
+  Layers,
+  Plug,
+  Rocket,
+  Server,
+  ShieldCheck,
+} from 'lucide-astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const heroDir = path.resolve(process.cwd(), 'public/images/hero');
@@ -45,22 +56,25 @@ const memorableMoments = [
 
 const challenges = [
   {
+    icon: 'layers',
     problem:
-      'Mengerjakan fondasi backend Golang project akhir secara paralel dengan perbaikan bug pada proyek website rental kendaraan.',
+      'Membangun backend Golang project akhir bersamaan dengan perbaikan bug website rental.',
     resolution:
-      'Memastikan desain database didiskusikan dan direvisi sebelum migrasi, lalu menyelesaikan perbaikan bug frontend dan backend secara bertahap berdasarkan prioritas.',
+      'Menuntaskan revisi desain database sebelum migrasi, lalu menyelesaikan bug sesuai prioritas.',
   },
   {
+    icon: 'plug',
     problem:
-      'Menangani kendala integrasi pihak ketiga (Midtrans Sandbox, Google OAuth, autorisasi admin) dan penyesuaian handler saat integrasi dengan frontend.',
+      'Kendala integrasi Midtrans Sandbox, Google OAuth, autorisasi admin, dan penyesuaian handler.',
     resolution:
-      'Melakukan pengujian berulang pada lingkungan sandbox, memeriksa kembali aturan hak akses antar peran, dan melakukan revisi migrasi serta handlers secara iteratif.',
+      'Menguji alur berulang di sandbox, memeriksa ulang hak akses peran, dan merevisi handler secara iteratif.',
   },
   {
+    icon: 'testing',
     problem:
-      'Menangani proyek dan tugas lintas bidang sekaligus—mulai dari testing Pikago, Sense, dan Medispro, revisi beberapa website klien, hingga desain konten.',
+      'Berpindah antar tugas testing (Pikago, Sense, Medispro), revisi website klien, dan desain konten.',
     resolution:
-      'Menjaga pencatatan temuan bug yang terstruktur dan menyesuaikan fokus sesuai jadwal agar setiap pekerjaan tetap tuntas dengan teliti.',
+      'Mencatat temuan bug secara terstruktur dan membagi fokus kerja sesuai jadwal prioritas.',
   },
 ];
 
@@ -79,10 +93,22 @@ const lessonsLearned = [
 ];
 
 const futureGoals = [
-  'Menyelesaikan rangkaian akhir pengembangan Alisha Rent dan penyempurnaan seluruh fitur project akhir hingga akhir periode magang.',
-  'Memperdalam arsitektur backend Golang, keamanan autentikasi/autorisasi, serta integrasi layanan pihak ketiga pada skala produksi.',
-  'Melengkapi dokumentasi minggu-minggu terakhir (Minggu 16–19) hingga penutupan magang pada 31 Desember 2026.',
-  'Mempertahankan kebiasaan pengujian sistem yang teliti dan dokumentasi proyek yang rapi pada setiap karya berikutnya.',
+  {
+    icon: 'rocket',
+    text: 'Menyelesaikan rangkaian akhir pengembangan Alisha Rent dan penyempurnaan seluruh fitur project akhir hingga akhir periode magang.',
+  },
+  {
+    icon: 'server',
+    text: 'Memperdalam arsitektur backend Golang, keamanan autentikasi/autorisasi, serta integrasi layanan pihak ketiga pada skala produksi.',
+  },
+  {
+    icon: 'docs',
+    text: 'Melengkapi dokumentasi minggu-minggu terakhir (Minggu 16–19) hingga penutupan magang pada 31 Desember 2026.',
+  },
+  {
+    icon: 'shield',
+    text: 'Mempertahankan kebiasaan pengujian sistem yang teliti dan dokumentasi proyek yang rapi pada setiap karya berikutnya.',
+  },
 ];
 ---
 
@@ -114,17 +140,6 @@ const futureGoals = [
             Selain pengembangan perangkat lunak, keterlibatan dalam testing aplikasi klien (Sense, Medispro, Pikago), riset booking engine, serta pembuatan konten desain melatih fleksibilitas dan ketelitian saya dalam bekerja di lingkungan agensi digital.
           </p>
         </div>
-
-        <dl class="overall-highlights">
-          <div>
-            <dt class="mono-label">Periode</dt>
-            <dd>24 Agt – 31 Des 2026</dd>
-          </div>
-          <div>
-            <dt class="mono-label">Fokus Utama</dt>
-            <dd>Backend Golang, Astro, Laravel 12, QA</dd>
-          </div>
-        </dl>
       </div>
 
       {overallPhotos.length > 0 && (
@@ -153,7 +168,6 @@ const futureGoals = [
               ))}
             </div>
           )}
-          <p class="photo-caption mono-label">Dokumentasi perjalanan magang di Kumtura Digital Solutions</p>
         </div>
       )}
     </div>
@@ -185,14 +199,13 @@ const futureGoals = [
 
   <!-- 3. Challenges & Solutions (Split with Photography) -->
   <section class="ref-section ref-section--surface" aria-labelledby="challenges-heading">
-    <div class="container challenges-grid">
-      <div class="challenges-media">
+    <div class="container">
+      <div class="section-head">
         <span class="mono-label section-eyebrow">Challenges &amp; Solutions</span>
         <h2 id="challenges-heading">Tantangan di Lapangan dan Cara Mengatasinya</h2>
-        <p class="challenges-intro">
-          Bekerja di lingkungan agensi menuntut ketelitian saat menghadapi bug paralel, integrasi layanan eksternal, dan pergantian konteks proyek.
-        </p>
+      </div>
 
+      <div class="challenges-grid">
         {challengePhotos.length > 0 && (
           <div class="challenge-gallery">
             {challengePhotos.map((src, idx) => (
@@ -208,25 +221,29 @@ const futureGoals = [
             ))}
           </div>
         )}
-      </div>
 
-      <ol class="challenge-list">
-        {challenges.map((item, idx) => (
-          <li class="challenge-item">
-            <span class="challenge-index mono-label">{String(idx + 1).padStart(2, '0')}</span>
-            <div class="challenge-body">
-              <div class="challenge-pair">
-                <span class="mono-label challenge-tag">Tantangan</span>
-                <p class="challenge-problem">{item.problem}</p>
+        <ul class="challenge-list">
+          {challenges.map((item) => (
+            <li class="challenge-item">
+              <div class="challenge-icon" aria-hidden="true">
+                {item.icon === 'layers' && <Layers size={18} />}
+                {item.icon === 'plug' && <Plug size={18} />}
+                {item.icon === 'testing' && <ClipboardCheck size={18} />}
               </div>
-              <div class="challenge-pair">
-                <span class="mono-label challenge-tag challenge-tag--sol">Pendekatan Penyelesaian</span>
-                <p class="challenge-solution">{item.resolution}</p>
+              <div class="challenge-body">
+                <div class="challenge-pair">
+                  <span class="mono-label challenge-tag">Tantangan</span>
+                  <p class="challenge-problem">{item.problem}</p>
+                </div>
+                <div class="challenge-pair">
+                  <span class="mono-label challenge-tag challenge-tag--sol">Pendekatan Penyelesaian</span>
+                  <p class="challenge-solution">{item.resolution}</p>
+                </div>
               </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -276,17 +293,22 @@ const futureGoals = [
       <div class="goals-block">
         <div class="section-head">
           <span class="mono-label section-eyebrow">Future Learning Goals</span>
-          <h2 id="goals-heading">Target Pengembangan Hingga Minggu 19</h2>
+          <h2 id="goals-heading">Target Pengembangan Hingga Minggu ke-19</h2>
         </div>
 
-        <ol class="goals-grid">
-          {futureGoals.map((goal, idx) => (
+        <ul class="goals-grid">
+          {futureGoals.map((goal) => (
             <li class="goal-item">
-              <span class="mono-label goal-num">{String(idx + 1).padStart(2, '0')}</span>
-              <p>{goal}</p>
+              <div class="goal-icon" aria-hidden="true">
+                {goal.icon === 'rocket' && <Rocket size={18} />}
+                {goal.icon === 'server' && <Server size={18} />}
+                {goal.icon === 'docs' && <FileText size={18} />}
+                {goal.icon === 'shield' && <ShieldCheck size={18} />}
+              </div>
+              <p>{goal.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
 
       <div class="closing-statement">
@@ -294,11 +316,8 @@ const futureGoals = [
         <blockquote>
           “Every week is a new opportunity to learn, every challenge is a chance to grow, and every experience becomes part of the journey.”
         </blockquote>
-        <p>
-          Halaman refleksi ini akan terus dilengkapi seiring penambahan catatan Minggu 16 hingga Minggu 19 di Kumtura Digital Solutions sampai 31 Desember 2026.
-        </p>
         <div class="closing-statement__actions">
-          <a href="/journal" class="btn btn--light">
+          <a href="/journal" class="btn btn--accent">
             <span>Jelajahi Weekly Journal</span>
             <ArrowRight size={16} aria-hidden="true" />
           </a>
@@ -318,7 +337,8 @@ const futureGoals = [
 
   .page-banner__eyebrow {
     display: inline-block;
-    color: var(--color-steel);
+    color: var(--color-accent-on-light);
+    font-weight: 600;
     margin-bottom: var(--space-2);
   }
 
@@ -348,17 +368,19 @@ const futureGoals = [
 
   .section-eyebrow {
     display: inline-block;
-    color: var(--color-steel);
+    color: var(--color-accent-on-light);
+    font-weight: 600;
     margin-bottom: var(--space-2);
   }
 
   .section-head {
-    max-width: 62ch;
+    width: 100%;
+    text-align: left;
     margin-bottom: var(--space-8);
   }
 
   .section-head h2 {
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
   }
 
   /* 1. Overall Experience */
@@ -524,20 +546,7 @@ const futureGoals = [
     }
   }
 
-  .challenges-media h2 {
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-  }
-
-  .challenges-intro {
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-    line-height: 1.7;
-    max-width: 48ch;
-  }
-
   .challenge-gallery {
-    margin-top: var(--space-6);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-4);
@@ -570,15 +579,24 @@ const futureGoals = [
 
   .challenge-item {
     display: grid;
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 40px 1fr;
     gap: var(--space-4);
     padding-block: var(--space-6);
     border-bottom: 1px solid var(--color-border);
+    align-items: start;
   }
 
-  .challenge-index {
-    color: var(--color-steel);
-    padding-top: 0.15rem;
+  .challenge-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
   }
 
   .challenge-body {
@@ -665,7 +683,7 @@ const futureGoals = [
     height: 18px;
     margin-top: 0.2rem;
     border-radius: 50%;
-    background-color: var(--color-soft-blue);
+    background-color: var(--color-accent-soft);
     color: var(--color-navy);
     display: inline-flex;
     align-items: center;
@@ -693,18 +711,27 @@ const futureGoals = [
 
   .goal-item {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: var(--space-3);
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-4);
     padding-block: var(--space-5);
     border-bottom: 1px solid var(--color-border);
     font-size: var(--text-sm);
     color: var(--color-text);
     line-height: 1.65;
+    align-items: start;
   }
 
-  .goal-num {
-    color: var(--color-steel);
-    padding-top: 0.2rem;
+  .goal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
   }
 
   .closing-statement {
@@ -722,7 +749,7 @@ const futureGoals = [
 
   .closing-statement__label {
     display: inline-block;
-    color: var(--color-soft-blue);
+    color: var(--color-accent);
     margin-bottom: var(--space-4);
   }
 

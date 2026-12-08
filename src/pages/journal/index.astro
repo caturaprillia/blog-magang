@@ -102,7 +102,8 @@ const usedCategories = journalCategories.filter((cat) =>
 
   .journal-header__eyebrow {
     display: inline-block;
-    color: var(--color-steel);
+    color: var(--color-accent-on-light);
+    font-weight: 600;
     margin-bottom: var(--space-2);
   }
 
@@ -146,13 +147,16 @@ const usedCategories = journalCategories.filter((cat) =>
   }
 
   .filter-btn--active {
-    background-color: var(--color-navy);
-    border-color: var(--color-navy);
-    color: var(--color-surface);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-navy);
+    font-weight: 600;
   }
 
   .filter-btn--active:hover {
-    color: var(--color-surface);
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-navy);
   }
 
   .journal-list-section {

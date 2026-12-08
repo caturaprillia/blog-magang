@@ -1,22 +1,23 @@
-# DESIGN.md — INTERN.LOG
+# DESIGN.md — catur@kumtura
 
 ## Identity
-- **Brand:** INTERN.LOG
-- **Tagline:** 16 Days of Learning & Growing
+- **Brand:** catur@kumtura
+- **Tagline:** 19 Weeks of Learning & Growing
 - **Organization:** Kumtura Digital Solutions
-- **Direction:** Editorial personal journal with structured archival discipline. Deep Navy serves as the visual anchor; generous off-white surfaces keep long-form daily logs readable.
+- **Direction:** Editorial personal journal with structured archival discipline. Oxford Navy (`#14213D`) from `logo-mark.svg` anchors navigation, headings, and dark bands; Warm Amber (`#FBBF24`) serves as the single deliberate brand accent on dark surfaces, active indicators, and key CTAs.
 
 ## Color System
 | Token | Value | Role |
 |---|---|---|
-| `--color-navy` | `#142746` | Primary identity, navbar, footer, primary headings |
-| `--color-steel` | `#243F65` | Secondary interactive surfaces, hover states, sub-anchors |
-| `--color-soft-blue` | `#DCE8F5` | Subtle highlights, active indicators, progress track fill |
-| `--color-bg` | `#F5F7FA` | Main page canvas |
+| `--color-navy` | `#14213D` | Primary identity (from `logo-mark.svg`), navbar, footer, headings |
+| `--color-steel` | `#253659` | Secondary interactive surfaces, hover states, sub-anchors |
+| `--color-accent` | `#FBBF24` | Deliberate brand accent (`@` mark, active nav, hero bullets, dark-surface primary CTA) |
+| `--color-soft-blue` | `#E6ECF5` | Subtle neutral-navy highlights, badges, checklist chips |
+| `--color-bg` | `#F6F7F9` | Main page canvas |
 | `--color-surface` | `#FFFFFF` | Cards, reading sheets, structured panels |
 | `--color-text` | `#334155` | Body copy |
-| `--color-muted` | `#5B6B82` | Captions, dates, secondary metadata (WCAG AA on white/off-white) |
-| `--color-border` | `#DCE3EC` | Hairline rules and card dividers |
+| `--color-muted` | `#556275` | Captions, dates, secondary metadata (WCAG AA on white/off-white) |
+| `--color-border` | `#DCE2EC` | Hairline rules and card dividers |
 
 ## Typography
 - **Display & Headings:** `Plus Jakarta Sans` (weights 600, 700, 800)
