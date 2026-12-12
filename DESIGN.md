@@ -2,7 +2,7 @@
 
 ## Identity
 - **Brand:** catur@kumtura
-- **Tagline:** 19 Weeks of Learning & Growing
+- **Tagline:** 16 Weeks of Learning & Growing
 - **Organization:** Kumtura Digital Solutions
 - **Direction:** Editorial personal journal with structured archival discipline. Oxford Navy (`#14213D`) from `logo-mark.svg` anchors navigation, headings, and dark bands; Warm Amber (`#FBBF24`) serves as the single deliberate brand accent on dark surfaces, active indicators, and key CTAs.
 

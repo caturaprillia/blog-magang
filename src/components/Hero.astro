@@ -8,7 +8,7 @@ interface Props {
   totalWeeks?: number;
 }
 
-const { publishedWeeks = 15, totalWeeks = 19 } = Astro.props;
+const { publishedWeeks = 16, totalWeeks = 16 } = Astro.props;
 
 const heroDir = path.resolve(process.cwd(), 'public/images/hero');
 const allowedExt = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
@@ -50,11 +50,11 @@ const hasMultiple = heroImages.length > 1;
   <div class="container hero-inner">
     <div class="hero-copy fade-in">
       <p class="hero-kicker mono-label">
-        Kumtura Digital Solutions · 24 Agt – 31 Des 2026
+        Kumtura Digital Solutions · 24 Agt – 13 Des 2026
       </p>
-      <h1 class="hero-title">19 Weeks of Learning, Building &amp; Growing.</h1>
+      <h1 class="hero-title">16 Weeks of Learning, Building &amp; Growing.</h1>
       <p class="hero-desc">
-        catur@kumtura mendokumentasikan perjalanan magang selama 19 minggu di Kumtura Digital Solutions mulai dari pengenalan lingkungan kerja, SEO, WordPress, system testing, hingga pengembangan fullstack dengan Astro, Laravel 12, dan Golang.
+        catur@kumtura mendokumentasikan perjalanan magang selama 16 minggu di Kumtura Digital Solutions mulai dari pengenalan lingkungan kerja, SEO, WordPress, system testing, hingga pengembangan fullstack dengan Astro, Laravel 12, dan Golang.
       </p>
       <div class="hero-actions">
         <a href="/journal" class="btn btn--accent">

@@ -18,4 +18,4 @@ Pengerjaan frontend dilakukan dengan menyiapkan project menggunakan Astro. Tampi
 
 Selanjutnya, saya mulai mengembangkan backend menggunakan Laravel 12. Pada tahap ini dilakukan setup Laravel, konfigurasi database, dan pengaturan repository GitHub untuk mendukung proses pengembangan. Backend disiapkan untuk menangani logika bisnis, pengelolaan data, serta alur pengguna yang nantinya akan terhubung dengan frontend.
 
-> **Catatan Dokumentasi Visual:** Melalui kegiatan minggu ini, saya mendapatkan pengalaman dalam memulai pengembangan website dengan memisahkan tanggung jawab frontend dan backend. Saya juga mulai memahami bahwa kedua bagian tersebut perlu dirancang agar dapat saling terhubung, sehingga data dan fungsi yang dikelola pada backend dapat digunakan dan ditampilkan melalui frontend.
+> **Refleksi:** Melalui kegiatan minggu ini, saya mendapatkan pengalaman dalam memulai pengembangan website dengan memisahkan tanggung jawab frontend dan backend. Saya juga mulai memahami bahwa kedua bagian tersebut perlu dirancang agar dapat saling terhubung, sehingga data dan fungsi yang dikelola pada backend dapat digunakan dan ditampilkan melalui frontend.

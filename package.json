@@ -2,7 +2,7 @@
   "name": "catur-kumtura",
   "type": "module",
   "version": "1.0.0",
-  "description": "catur@kumtura — 19 Weeks of Learning & Growing. Personal internship journal at Kumtura Digital Solutions.",
+  "description": "catur@kumtura — 16 Weeks of Learning & Growing. Personal internship journal at Kumtura Digital Solutions.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

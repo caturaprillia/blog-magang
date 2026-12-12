@@ -16,7 +16,7 @@ const journal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    week: z.number().int().min(1).max(19),
+    week: z.number().int().min(1).max(16),
     dateRange: z.string(),
     category: z.enum(journalCategories),
     status: z.enum(['published', 'upcoming']).default('published'),

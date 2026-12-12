@@ -1,18 +1,18 @@
 ---
 title: "Menyempurnakan Skema Package, Google OAuth, dan Autorisasi Admin"
-description: "Menyesuaikan skema package dan template, mengintegrasikan Google OAuth untuk autentikasi backend, serta memperbaiki mekanisme autorisasi admin dalam pengelolaan user."
+description: "Menyesuaikan skema package dan template InviteU, mengintegrasikan Google OAuth untuk autentikasi backend, serta memperbaiki mekanisme autorisasi admin dalam pengelolaan user."
 week: 10
 dateRange: "26 Oktober–1 November 2026"
 category: "Backend Development"
 status: "published"
 thumbnail: "/images/journal/week-10.1.png"
 thumbnailAlt: "Ringkasan visual Minggu 10 — Menyempurnakan Skema Package, Google OAuth, dan Autorisasi Admin"
-tags: ["google-oauth", "authorization", "security", "golang"]
+tags: ["inviteu", "google-oauth", "authorization", "security", "golang"]
 tools: ["Golang", "Google OAuth", "Role Authorization"]
 featured: false
 ---
 
-Memasuki minggu kesepuluh, fokus pekerjaan saya sepenuhnya tertuju pada penyempurnaan backend project akhir. Setelah fitur-fitur utama sebelumnya mulai terbentuk, pekan ini digunakan untuk merapikan struktur data serta memperkuat mekanisme autentikasi dan pengelolaan hak akses pengguna.
+Memasuki minggu kesepuluh, fokus pekerjaan saya sepenuhnya tertuju pada penyempurnaan backend project akhir InviteU. Setelah fitur-fitur utama sebelumnya mulai terbentuk, pekan ini digunakan untuk merapikan struktur data serta memperkuat mekanisme autentikasi dan pengelolaan hak akses pengguna.
 
 Pada 26 hingga 27 Oktober, saya melakukan perbaikan pada bagian package dan template, termasuk menyesuaikan kembali skema package agar lebih rapi dan mendukung kebutuhan aplikasi. Penyesuaian ini penting agar struktur data yang digunakan oleh fitur lain tetap konsisten.
 
